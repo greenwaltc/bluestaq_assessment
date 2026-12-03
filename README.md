@@ -14,6 +14,10 @@ To use a different address, run `NOTES_ADDR=127.0.0.1:8081 ./task dev:cold-start
 
 Run `./task dev:test` to execute the Ginkgo/Gomega specs.
 
+## Try it in Postman
+
+Import [the Team Notes collection](postman/team-notes.postman_collection.json) into Postman and select **Run collection** while the server is running. The collection includes its local URL, request order and expected results. For a custom port, change its `baseUrl` variable.
+
 ## Developer tools
 
 From the checkout, run `./task tools:install` to install the project's locked tools. The launcher downloads Mise, and Mise provides Task and Go. Downloads are cached under `.mise/`. Run `./task --list` to list the workflows.
