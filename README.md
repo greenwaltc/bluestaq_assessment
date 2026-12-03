@@ -1,5 +1,19 @@
 # Team Notes
 
+## Start the service
+
+From the repository root, run one task.
+
+```sh
+./task dev:cold-start
+```
+
+Wait for the `service.listening` event, then open `http://127.0.0.1:8080/healthz`. Expect HTTP 200 and `{"status":"ok"}`. Stop the foreground process with Ctrl+C. Use `./task dev:run` for later starts.
+
+To use a different address, run `NOTES_ADDR=127.0.0.1:8081 ./task dev:cold-start`. The service reads this optional host:port setting at startup and defaults to `127.0.0.1:8080`.
+
+Run `./task dev:test` to execute the Ginkgo/Gomega specs.
+
 ## Developer tools
 
 From the checkout, run `./task tools:install` to install the project's locked tools. The launcher downloads Mise, and Mise provides Task and Go. Downloads are cached under `.mise/`. Run `./task --list` to list the workflows.
