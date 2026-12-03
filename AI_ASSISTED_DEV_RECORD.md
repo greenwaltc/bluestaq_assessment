@@ -33,6 +33,26 @@ Acceptance Criteria: At the end of your implementation work, assuming no prior d
 
 Begin your project setup.
 
+### Assistant progress updates
+
+I’ll read the Discoveri instructions and inspect this workspace first. Then I’ll build the smallest runnable Go scaffold and verify the cold-start command.
+
+Discoveri keeps contributor commands in the README, durable choices in ADRs, and verification results in a handoff. I’ll use that baseline here. I’ll also include a repository-local Task launcher so the first command works before Mise, Task, or Go is installed. A single health check will give Postman something real to verify while keeping note CRUD out of scope.
+
+The Go service starts through the Taskfile. All four Ginkgo specs passed, and Newman ran the Postman collection against the live service with all three assertions passing. I’ll now repeat the documented command from a fresh clone with empty tool and Go caches and no Mise, Task, or Go on `PATH`.
+
 ### Assistant response
 
-Setup in progress.
+Run one command from the repository root.
+
+```sh
+./task dev:cold-start
+```
+
+It installs the pinned tools and starts the Go service. Open [the health check](http://127.0.0.1:8080/healthz) to see `{"status":"ok"}`. Press Ctrl+C to stop it. The health check is the only route in this setup.
+
+I verified the command from a fresh clone on Apple Silicon macOS with empty caches and no Mise, Task, or Go on `PATH`. All four Ginkgo/Gomega specs and all three Postman assertions passed. Intel macOS and Linux have toolchain pins but were not run-tested.
+
+To repeat the checks, run `./task dev:test` or import the [Postman collection](postman/team-notes.postman_collection.json) and select **Run collection** while the service is running.
+
+Each development step was committed separately. The [AI development record](AI_ASSISTED_DEV_RECORD.md) includes your prompt, my responses, the model, and the reasoning level.
