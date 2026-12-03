@@ -1,0 +1,7 @@
+version: '3'
+
+tasks:
+  tools:install:
+    desc: Install the locked project tools
+    cmds:
+      - ./bin/mise install --locked
