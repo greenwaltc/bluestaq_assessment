@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/notes"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"title": "   "}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{aliceToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 400", () => pm.response.to.have.status(400));
+      pm.test("JSON response", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+    language: text/javascript
+order: 2000

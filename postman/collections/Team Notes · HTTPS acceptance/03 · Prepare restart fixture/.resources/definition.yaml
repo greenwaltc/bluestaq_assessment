@@ -1,0 +1,3 @@
+$kind: collection
+description: For a standalone restart check run this folder with Keep variable values enabled. Then stop and restart the service with the same NOTES_DATA_DIR. Run the Verify folder afterward. A whole-collection run checks the same state without pausing.
+order: 3000

@@ -1,0 +1,3 @@
+$kind: collection
+description: Confirm trusted HTTPS and obtain seeded demo identities. A complete run carries these tokens in its local runtime scope.
+order: 1000

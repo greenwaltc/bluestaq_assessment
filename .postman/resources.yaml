@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: ad830184-6935-43c1-868a-bc5c712633c2
+
+localResources:
+  specs:
+    - ../openapi.yaml
+
+cloudResources:
+  collections:
+    ../postman/collections/Team Notes · HTTPS acceptance: 42727c0e-3334-423d-8666-c9cbb0927ad9

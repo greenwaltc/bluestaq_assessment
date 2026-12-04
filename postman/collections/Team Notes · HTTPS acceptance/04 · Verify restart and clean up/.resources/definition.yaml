@@ -1,0 +1,3 @@
+$kind: collection
+description: Run after Prepare, or as part of the full collection. Keep variable values when running folders separately so the fixture IDs are available after restarting.
+order: 4000
