@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Spec.Info.Title}} · HTTP API reference</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+  a { color: LinkText; }
+  pre { overflow: auto; padding: 0.75rem; border: 1px solid GrayText; border-radius: 0.3rem; }
+  article { padding-block: 0.5rem; border-top: 1px solid GrayText; }
+  nav ul { padding-inline-start: 1.5rem; }
+  nav ul.components { columns: 14rem; }
+  nav li { break-inside: avoid; }
+  h3, nav a { overflow-wrap: anywhere; }
+  .description { white-space: pre-line; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{.Spec.Info.Title}} HTTP API</h1>
+  <p>Version {{.Spec.Info.Version}}</p>
+</header>
+<main>
+<p class="description">{{.Spec.Info.Description}}</p>
+<nav aria-labelledby="index">
+  <h2 id="index">Declaration index</h2>
+  {{range .Sections}}
+  <h3><a href="#{{.ID}}">{{.Title}}</a></h3>
+  <ul{{if ne .ID "endpoints"}} class="components"{{end}}>
+    {{range .Entries}}
+    <li><a href="#{{.ID}}"><code>{{.Title}}</code></a>{{with .Summary}} · {{.}}{{end}}</li>
+    {{end}}
+  </ul>
+  {{end}}
+</nav>
+{{range .Sections}}
+<section aria-labelledby="{{.ID}}">
+  <h2 id="{{.ID}}">{{.Title}}</h2>
+  {{range .Entries}}
+  <article>
+    <h3 id="{{.ID}}"><code>{{.Title}}</code></h3>
+    {{with .Summary}}<p><strong>{{.}}</strong></p>{{end}}
+    {{with .Description}}<p>{{.}}</p>{{end}}
+    <pre><code>{{.Definition}}</code></pre>
+  </article>
+  {{end}}
+  <p><a href="#index">Back to the declaration index</a></p>
+</section>
+{{end}}
+</main>
+</body>
+</html>

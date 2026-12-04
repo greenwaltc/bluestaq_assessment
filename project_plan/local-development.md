@@ -10,7 +10,8 @@ Use the root launcher on a supported shell host. It downloads a pinned Mise bina
 |---|---|---|
 | First launch | `./task dev:cold-start` | Runs `tools:install` first, then delegates to `dev:run`. |
 | Repeat launch | `./task dev:run` | Runs `go run ./cmd/notes` through Mise and keeps the service in the foreground. |
-| Go API reference | `./task dev:docs` | Builds `.local/godoc/index.html` from the Go doc comments and opens it in the default browser. |
+| HTTP API reference | `./task dev:api-docs` | Builds `.local/openapi/index.html` from the OpenAPI contract and opens it in the default browser. |
+| Go code reference | `./task dev:docs` | Builds `.local/godoc/index.html` from the Go doc comments and opens it in the default browser. |
 | Automated checks | `./task dev:test` | Runs the Go suite with fresh test execution through the pinned toolchain. |
 | Inspect the running service | Postman **Run collection** | Runs the HTTPS health, identity, note, sharing, membership and restart fixtures on the seeded roster. |
 | Stop the local service | Ctrl+C in its terminal | Stops the foreground task and releases its listener. Tool downloads, SQLite state and TLS material persist. |

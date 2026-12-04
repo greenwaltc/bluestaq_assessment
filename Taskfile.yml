@@ -7,8 +7,19 @@ tasks:
       - task: tools:install
       - task: dev:run
 
+  dev:api-docs:
+    desc: Build and open the HTTP API reference from OpenAPI
+    env:
+      TEAM_NOTES_API_DOCS: .local/openapi/index.html
+    cmds:
+      - task: tools:install
+      - ./bin/mise exec -- go run ./tools/openapidoc "$TEAM_NOTES_API_DOCS"
+      - |
+        printf 'HTTP API reference: %s\n' "$TEAM_NOTES_API_DOCS"
+        {{if eq OS "darwin"}}open{{else}}xdg-open{{end}} "$PWD/$TEAM_NOTES_API_DOCS"
+
   dev:docs:
-    desc: Build and open the Go API reference
+    desc: Build and open the Go code reference
     cmds:
       - task: tools:install
       - ./bin/mise exec -- go run ./tools/apidoc
