@@ -98,9 +98,9 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 **Start from** the authentication boundary and SQLite store. Apply note visibility to each read and write. With an empty grant set only the owner can access a note. Use the same ownership decision where checkpoint 5 extends it to collaborators.
 
-- [ ] Deliver create, detail and list. Source ownership from the authenticated caller, generate stable opaque IDs and return the contract’s JSON representation. A title must contain a non-whitespace character. On create, an omitted body becomes an empty string. Return a JSON array for the caller’s list, including `[]` for zero visible rows.
-- [ ] Deliver replacement and deletion. PUT requires both title and body. Reject attempts to set server-owned fields. Replace both values atomically on an existing authorized row. Test that the last authorized commit wins, including a stale title. A later PUT cannot recreate a deleted note.
-- [ ] Keep authorization and the write in one consistent database operation or transaction. Return identical 404 status and JSON for hidden and missing notes. Extend the Postman collection with Alice’s CRUD requests, Bob’s private-note denial and note IDs captured from create.
+- [x] Deliver create, detail and list. Source ownership from the authenticated caller, generate stable opaque IDs and return the contract’s JSON representation. A title must contain a non-whitespace character. On create, an omitted body becomes an empty string. Return a JSON array for the caller’s list, including `[]` for zero visible rows.
+- [x] Deliver replacement and deletion. PUT requires both title and body. Reject attempts to set server-owned fields. Replace both values atomically on an existing authorized row. Test that the last authorized commit wins, including a stale title. A later PUT cannot recreate a deleted note.
+- [x] Keep authorization and the write in one consistent database operation or transaction. Return identical 404 status and JSON for hidden and missing notes. Extend the Postman collection with Alice’s CRUD requests, Bob’s private-note denial and note IDs captured from create.
 
 **Exit evidence.** Run Go and HTTP tests for title-only creation, whitespace-only titles, empty and omitted replacement bodies, owner-field injection, stale full replacements and permanent deletion. Interleave Alice and Bob requests against one server and inspect lists as well as detail responses. Verify a failed write leaves both fields unchanged and an owner’s note survives reopening SQLite.
 
@@ -108,11 +108,11 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | Authenticated private create, list, read, full PUT and permanent DELETE. |
+| Last verification command and result | Go CRUD regressions and trusted HTTPS Postman CRUD flow passed. |
 | Outstanding failure or unrun check | — |
-| Next action | implement one private create-and-read slice using the issued identity. |
+| Next action | Implement owner-only grant operations and effective roles. |
 
 ### 5. Explicit sharing
 

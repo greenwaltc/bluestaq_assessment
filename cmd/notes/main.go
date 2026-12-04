@@ -80,5 +80,10 @@ func apiRoutes(db *sql.DB, logger *slog.Logger, issue, verify func(string) (stri
 	mux := routes()
 	api := endpoint{db: db, logger: logger, verify: verify}
 	mux.HandleFunc("POST /dev/tokens", api.handle(issueDevToken(issue), false))
+	mux.HandleFunc("POST /notes", api.handle(createNote, true))
+	mux.HandleFunc("GET /notes", api.handle(listNotes, true))
+	mux.HandleFunc("GET /notes/{id}", api.handle(getNote, true))
+	mux.HandleFunc("PUT /notes/{id}", api.handle(replaceNote, true))
+	mux.HandleFunc("DELETE /notes/{id}", api.handle(deleteNote, true))
 	return mux
 }
