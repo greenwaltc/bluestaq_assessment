@@ -98,3 +98,73 @@ I migrated the Discoveri documentation into `~/projects/bluestaq_assessment` and
 The migration includes the agent settings and review workflow, Go engineering and logging standards, Mise/Task and Postman guides, a living handoff, and ADRs for startup, configuration, and logging. [Agent instructions](AGENTS.md) · [Standards](standards/README.md) · [Decision records](project_context/decisions/README.md)
 
 All four Ginkgo/Gomega specs, `go vet`, and all three Postman assertions passed. I also verified the listen-address override, invalid-address failure, and Ctrl+C shutdown. [Verification history](project_context/EVIDENCE.md)
+
+## 2026-12-03 · PRD discussion, round 1
+
+Model `gpt-6.2-astra` · Reasoning effort `high`
+
+### User prompt
+
+mkay, my homeboy. Listen up--here's the play.
+
+
+
+Before we make a single implementation change, we are going to work together to build a PRD for this REST API. That means Product Requirements Definition. Got that? (Tangent: I'm thinking we'll keep websockets and stuff out of scope this implementation because I'm too tired to deal with live not updates 'n such.)
+
+
+
+This will be an iterative approach to build the PRD. At each step, you will give me a list of your hidden assumptions regarding project implementation and a list of questions for me to answer to explore and refine the product functionality and requirements. I will let you know when we've finished this back-and-forth work to define the project. Be constructively critical with me, including being my devil's advocate when needed, and explore different avenues of requirement ideas worth considering.
+
+
+
+Each of your output's assumptions and questions should be informed by all previous Q/As previously in the chat. It's like building your next output using a Bayesian posterior distribution.
+
+
+
+Acceptance criteria: After Q/A volley completes, you will create a `PRD.md` document at the project root capturing the essential information we cover.
+
+
+
+Here's my list of ideas that we can use as a launching point:
+
+
+
+- From bottom up, we need a database backend, but for this project, I don't want to include too much heavyweight stuff. The data needs to persist across API and stack restarts, so suggest an easy plug-n-play solution to add to our stack. I'm familiar with SQLite, PostgreSQL, and MySQL.
+- The API needs a layer of authentication and authorization to control note viewing access and modifying access controls--at the database entity level (I think).
+- I'm less particular about which Go package we use for the HTTP server. I like simplicity but also need structured logging, so suggest packages given that context.
+- The API needs to be secured via HTTPS. For now, just to get the darn thing working, we can use self-signed certs and return mock JWTs for server-side auth. Might be helpful to build a super duper lightweight mock Oauth and JWT issuing authority that can be called in the Postman pipelines, but if that's too complex, set it aside for now.
+- Obviously, I don't want any struct to have concrete dependencies on another struct unless that struct is strictly a data model.
+- Request and response payloads to the API will be JSON format, so data models in the server need to be json de/serializable if they are used at the endpoint call boundary.
+- I'm not totally sure on the whole set of endpoints we need to create for this API. I will need help finalizing that set.
+- It would be helpful to use a well-documented OpenAPI spec document to establish the API contracts, and which the layman can understand and follow when the spec is imported to a API GUI explorer.
+
+
+
+Begin asking questions.
+
+
+
+Follow agents.md
+
+### Assistant progress update
+
+I’ll check the assessment repo’s instructions and existing decisions, then use those to frame the first PRD questions.
+
+### Assistant response
+
+**Round 1 — who owns a note, and who can do what with it?** That choice determines the database model, the endpoints, and what a successful Postman demo looks like. I’ll treat REST, JSON at the HTTP boundary, HTTPS, and an explorer-friendly OpenAPI contract as requirements. I’ll treat live updates as out of scope and write `PRD.md` at the assessment repo root when you say the Q&A is complete.
+
+### Working assumptions to challenge
+
+- **Storage.** I recommend SQLite for a single Go service on one machine. Keep the database file in a persistent data directory, outside temporary build output. My proposed restart test is that the note *and its sharing permissions* survive stopping and restarting the stack. SQLite serializes writes, so several API hosts sharing a database or a requirement for database-enforced per-user policies would change my recommendation. [SQLite deployment guidance](https://www.sqlite.org/whentouse.html)
+- **HTTP and logging.** I recommend keeping the scaffold’s `net/http` and `log/slog`. They already cover routing and structured JSON logs, and `net/http` supports TLS. For local HTTPS, my assumption is that Postman can trust a development certificate and run the collection with certificate verification enabled. [Go HTTP server](https://pkg.go.dev/net/http) · [Go structured logging](https://pkg.go.dev/log/slog)
+- **Identity and permissions.** I’d start with a local test issuer that gives Postman short-lived, signed JWTs for named test users. The API would verify the token, then check the user’s *current* access to the requested note. That lets revocation take effect on the next request, even while the token is valid. A full OAuth login flow adds value if testing login or delegation is itself a requirement.
+- **Go dependencies.** I read your interface rule as applying to behavioral collaborators, such as a handler’s note store or token verifier. JSON request and response models can be concrete structs. One point to settle later is whether your rule also covers standard-library fields such as `*slog.Logger` and `*sql.DB` inside adapters.
+
+### Questions
+
+1. **What should the evaluator see two teammates accomplish?** A candidate Postman story is “Alice creates a private note, grants Bob read access, Bob can read but cannot edit, Alice revokes access, and Bob’s next read fails.” Is that the core experience, or should Bob see the note automatically because he belongs to Alice’s team?
+2. **Who owns the note?** Is it Alice’s note to share with selected teammates, or the team’s note with Alice recorded as its author? The deciding case is what should happen to the note and Bob’s access when Alice leaves the team.
+3. **Which powers can Alice delegate?** My starting proposal is that a viewer can read, an editor can also change content, and only the owner can grant access, revoke it, or delete the note. Which of those rules would you change?
+4. **What do you mean by “at the database entity level”?** Would it satisfy the requirement if permissions are stored per note and the API enforces them on **every** list, read, update, and delete? Or must the database itself reject unauthorized rows even if application code forgets a check? I’d favor SQLite for the first interpretation and consider PostgreSQL with row-level security for the second.
+5. **What belongs in the first note?** Would a title and plain-text body cover the demo? And if Alice and Bob edit the same note from stale copies, should the second save overwrite the first or return a conflict? Leaving live updates out still leaves that product decision.
