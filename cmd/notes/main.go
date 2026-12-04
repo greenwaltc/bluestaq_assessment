@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/tls"
 	"io"
 	"log/slog"
@@ -36,6 +37,13 @@ func main() {
 		logger.Error("Cannot load development TLS material", "event_name", "service.tls.failed")
 		os.Exit(1)
 	}
+
+	db, err := openDatabase(context.Background(), dataDirectory())
+	if err != nil {
+		logger.Error("Cannot initialize local SQLite database", "event_name", "service.database.failed")
+		os.Exit(1)
+	}
+	defer db.Close()
 
 	listener, err := net.Listen("tcp", addr)
 	if err != nil {

@@ -58,9 +58,9 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 **Start from** checkpoint 1 and the storage ADR. Add persistence before exposing operations that depend on it. [Storage decision](../project_context/decisions/0004-sqlite-and-note-authorization.md)
 
-- [ ] Choose and pin a SQLite driver compatible with the repository’s Go toolchain and target hosts. Prefer a driver that preserves the one-task bootstrap without a host compiler prerequisite. Document the choice and run `go mod tidy` through Mise. Initialize one shared `*sql.DB` at the entry point. Give tests an isolated temporary data directory.
-- [ ] Add versioned, transactional initialization. Persist users, teams, memberships with fixed admin status, notes with immutable owner, and explicit grants with role constraints. Enforce unique user/team memberships and one grant per note and recipient of a given kind. Separate user and team grant tables are one straightforward way to enforce foreign keys for both recipient types. Apply foreign key enforcement on every SQLite connection. Couple note deletion to grant deletion.
-- [ ] Seed once. On an empty database create alice, bob, casey and devon. Alice and Bob are ordinary members of blue and red. Casey is the fixed admin of blue, red and green. Devon has no memberships. Store stable IDs. A normal restart must preserve removed edges, even if they appeared in the initial seed. Keep the data file outside build output. Document its location and configuration.
+- [x] Choose and pin a SQLite driver compatible with the repository’s Go toolchain and target hosts. Prefer a driver that preserves the one-task bootstrap without a host compiler prerequisite. Document the choice and run `go mod tidy` through Mise. Initialize one shared `*sql.DB` at the entry point. Give tests an isolated temporary data directory.
+- [x] Add versioned, transactional initialization. Persist users, teams, memberships with fixed admin status, notes with immutable owner, and explicit grants with role constraints. Enforce unique user/team memberships and one grant per note and recipient of a given kind. Separate user and team grant tables are one straightforward way to enforce foreign keys for both recipient types. Apply foreign key enforcement on every SQLite connection. Couple note deletion to grant deletion.
+- [x] Seed once. On an empty database create alice, bob, casey and devon. Alice and Bob are ordinary members of blue and red. Casey is the fixed admin of blue, red and green. Devon has no memberships. Store stable IDs. A normal restart must preserve removed edges, even if they appeared in the initial seed. Keep the data file outside build output. Document its location and configuration.
 
 **Exit evidence.** With an actual temporary SQLite file, open an empty store, verify the seed, modify an ordinary membership in the fixture, close and reopen it twice, and confirm the change persists. Exercise referential integrity and migration rollback on failure. Run the normal service with the same initialization path. Record the driver, migration version and operating system tested.
 
@@ -68,11 +68,11 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | Versioned SQLite schema and seeded memberships in cmd/notes/database.go. Uses modernc.org/sqlite v1.38.2 without a C compiler. |
+| Last verification command and result | Apple Silicon macOS: database reopen, FK checks and rollback tests passed. The TLS/Postman smoke passed with the startup database path. |
 | Outstanding failure or unrun check | — |
-| Next action | select a driver and define the first migration and reopen test. |
+| Next action | Wire the local issuer and protected request boundary. |
 
 ### 3. Demo identities
 
