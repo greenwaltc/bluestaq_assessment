@@ -1,3 +1,4 @@
 .mise/
 .task/
 .DS_Store
+.local/

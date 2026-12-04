@@ -2,12 +2,12 @@
   "info": {
     "name": "Team Notes · Start here",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Start the service from the repository root with `./task dev:cold-start`. When the terminal prints `service.listening`, choose **Run collection** or open the first request and select **Send**. The three passing checks confirm the local service is ready. If you changed NOTES_ADDR, edit the collection variable baseUrl to match."
+    "description": "Start the service from the repository root with `./task dev:cold-start`. When the terminal prints `service.listening`, add `.local/team-notes/tls/ca.pem` as a trusted CA in Postman Settings → Certificates and choose **Run collection** or open the first request and select **Send**. The three passing checks confirm the local service is ready. If you changed NOTES_ADDR, edit the collection variable baseUrl to match."
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://127.0.0.1:8080",
+      "value": "https://127.0.0.1:8080",
       "type": "string"
     }
   ],

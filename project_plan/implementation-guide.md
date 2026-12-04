@@ -38,9 +38,9 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 **Start from** the existing `cmd/notes` listener, `GET /healthz`, four bootstrap specs, root Taskfile and HTTP Postman smoke request. Read the local development inventory before introducing settings.
 
-- [ ] Preserve `./task dev:cold-start` and `./task dev:run`. Prepare reusable local TLS material and serve the existing health response over HTTPS. Establish a local CA with a server certificate valid for `127.0.0.1`. The contract uses port 8080 and the public trust file `.local/team-notes/tls/ca.pem`. Generate material locally, ignore generated files, restrict private-key access and preserve trust across normal restarts.
-- [ ] Keep the assessment issuer’s future transport boundary in mind. Use a loopback listener for a stack exposing the local issuer. Validate address and TLS configuration before advertising readiness. Preserve a useful structured startup failure with safe fields.
-- [ ] Change the Postman base URL and health request instructions with the transport change. Document how a developer imports the public CA, the address override and the startup/shutdown workflow. Preserve JSON status, media type and body.
+- [x] Preserve `./task dev:cold-start` and `./task dev:run`. Prepare reusable local TLS material and serve the existing health response over HTTPS. Establish a local CA with a server certificate valid for `127.0.0.1`. The contract uses port 8080 and the public trust file `.local/team-notes/tls/ca.pem`. Generate material locally, ignore generated files, restrict private-key access and preserve trust across normal restarts.
+- [x] Keep the assessment issuer’s future transport boundary in mind. Use a loopback listener for a stack exposing the local issuer. Validate address and TLS configuration before advertising readiness. Preserve a useful structured startup failure with safe fields.
+- [x] Change the Postman base URL and health request instructions with the transport change. Document how a developer imports the public CA, the address override and the startup/shutdown workflow. Preserve JSON status, media type and body.
 
 **Exit evidence.** Launch via Task, then run `curl --cacert .local/team-notes/tls/ca.pem https://127.0.0.1:8080/healthz`. Record a successful trusted connection, rejection with an unrelated CA, restart using the original CA, and a released port after Ctrl+C. Run the smoke collection with certificate verification enabled.
 
@@ -48,11 +48,11 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | Go TLS startup, Postman health and CA setup in README |
+| Last verification command and result | Task startup, curl trust, unrelated CA rejection, unchanged CA after restart, port release and Newman smoke passed. |
 | Outstanding failure or unrun check | — |
-| Next action | inspect the listener, launch tasks and current health specs. |
+| Next action | Initialize persistent SQLite and seed the fixed roster. |
 
 ### 2. Durable roster
 

@@ -21,6 +21,6 @@ Wait for `service.listening` before sending requests. For a startup failure, rea
 | Needed for | Setting and source | Where it is read | Default and when to change it |
 |---|---|---|---|
 | Local HTTP listener | `NOTES_ADDR`. Choose an available local host and port. | Shell environment inherited by `cmd/notes`. | `127.0.0.1:8080` when unset or empty. Set the override before starting the task and restart to apply a change. |
-| Postman requests | `baseUrl`. Use the URL that matches the local listener. | Collection variable in Postman. | `http://127.0.0.1:8080`. Update the value before the next run when using a different listener. |
+| Postman requests | `baseUrl`. Use the URL that matches the local listener. | Collection variable in Postman. | `https://127.0.0.1:8080`. Update the value before the next run when using a different listener. |
 
-These settings carry addresses. When adding a credential, record how to obtain its development value and which component consumes it. Keep the actual value outside version control. [Configuration standard](../standards/engineering/design-and-configuration.md#load-validate-and-operate-configuration)
+| Local data and development certificates | `NOTES_DATA_DIR`. Choose a writable directory. | Go startup. | `.local/team-notes`. The public trust certificate is in its `tls/ca.pem`. Restart with the same directory to reuse trust. | When adding a credential, record how to obtain its development value and which component consumes it. Keep the actual value outside version control. [Configuration standard](../standards/engineering/design-and-configuration.md#load-validate-and-operate-configuration)
