@@ -3,9 +3,9 @@ info:
   title: Team Notes
   version: 1.0.0
   description: |-
-    Target v1 contract for the local assessment. The current scaffold serves only the health probe over HTTP.
+    Team Notes v1 for the local assessment.
 
-    Once v1 is implemented, run ./task dev:cold-start and import the generated .local/team-notes/tls/ca.pem as a trusted CA in your client. Use https://127.0.0.1:8080 with certificate verification enabled. Get a token with POST /dev/tokens, select bearer authorization in your explorer, then create a note and copy its returned ID into the next request.
+    Run ./task dev:cold-start and import the generated .local/team-notes/tls/ca.pem as a trusted CA in your client. Use https://127.0.0.1:8080 with certificate verification enabled. Get a token with POST /dev/tokens, select bearer authorization in your explorer, then create a note and copy its returned ID into the next request.
 
     On a fresh database, alice and bob are ordinary members of blue and red. casey is the fixed admin of blue, red and green. devon belongs to none. These are local demo identities. Roster edits persist across restarts.
 

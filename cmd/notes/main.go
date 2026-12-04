@@ -29,7 +29,8 @@ func main() {
 		addr = "127.0.0.1:8080"
 	}
 
-	if !loopbackAddress(addr) {
+	addr, local := loopbackAddress(addr)
+	if !local {
 		logger.Error("Use a loopback listen address", "event_name", "service.listen.failed")
 		os.Exit(1)
 	}

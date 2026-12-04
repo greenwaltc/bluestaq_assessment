@@ -10,22 +10,24 @@ import (
 	"encoding/pem"
 	"errors"
 	"net"
-	"net/netip"
 	"os"
 	"path/filepath"
 	"time"
 )
 
-func loopbackAddress(address string) bool {
-	host, _, err := net.SplitHostPort(address)
+func loopbackAddress(address string) (string, bool) {
+	host, port, err := net.SplitHostPort(address)
 	if err != nil {
-		return false
+		return "", false
 	}
-	if host == "localhost" {
-		return true
+	switch host {
+	case "localhost", "127.0.0.1":
+		return net.JoinHostPort("127.0.0.1", port), true
+	case "::1":
+		return net.JoinHostPort(host, port), true
+	default:
+		return "", false
 	}
-	ip, err := netip.ParseAddr(host)
-	return err == nil && ip.IsLoopback()
 }
 
 func localCertificate(dir string) (tls.Certificate, error) {
