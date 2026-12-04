@@ -49,7 +49,7 @@ Any authenticated seeded user may create a private note. Return an empty list fo
 
 ## HTTP contract
 
-POST creates a note, PUT fully replaces it and DELETE permanently removes it. The table gives the working contract for implementation. The development-token path, grant and membership path spellings, JSON field names and unspecified success codes are proposed wire conventions. The implementation’s OpenAPI document will own the exact schemas and examples. All routes use HTTPS. Note and team operations require a bearer token. Requests with payloads use JSON. Responses with bodies use JSON, including errors.
+POST creates a note, PUT fully replaces it and DELETE permanently removes it. The table gives the working contract for implementation. The [OpenAPI contract](openapi.yaml) defines route and field names, success and error responses, schemas, seed personas and examples. All routes use HTTPS. Note and team operations require a bearer token. Requests with payloads use JSON. Responses with bodies use JSON, including errors.
 
 | Method and path | Who may call it | Success |
 |---|---|---|

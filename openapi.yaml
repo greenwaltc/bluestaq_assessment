@@ -1,0 +1,629 @@
+openapi: 3.1.1
+info:
+  title: Team Notes
+  version: 1.0.0
+  description: |-
+    Target v1 contract for the local assessment. The current scaffold serves only the health probe over HTTP.
+
+    Once v1 is implemented, run ./task dev:cold-start and import the generated .local/team-notes/tls/ca.pem as a trusted CA in your client. Use https://127.0.0.1:8080 with certificate verification enabled. Get a token with POST /dev/tokens, select bearer authorization in your explorer, then create a note and copy its returned ID into the next request.
+
+    On a fresh database, alice and bob are ordinary members of blue and red. casey is the fixed admin of blue, red and green. devon belongs to none. These are local demo identities. Roster edits persist across restarts.
+
+    Protected operations check authentication first. For note-specific operations, check visibility and the caller’s role before returning validation details about contents or recipients. A signed-in outsider gets exactly the same 404 body for a hidden note as for an unknown note. Unknown recipient type values on grant routes return 400 for an authorized owner. JSON writes reject unknown fields and nulls. A 204 response has no body.
+servers:
+- url: https://127.0.0.1:8080
+  description: Local assessment service
+tags:
+- name: Start here
+  description: Check local startup and obtain a demo identity.
+- name: Notes
+  description: Create, find, replace and delete personal notes.
+- name: Sharing
+  description: Owners control direct and team access.
+- name: Membership
+  description: Team admins maintain ordinary membership.
+security:
+- BearerAuth: []
+paths:
+  /healthz:
+    get:
+      tags:
+      - Start here
+      summary: Check service health
+      operationId: getHealth
+      description: Run this probe after the local service reports that it is listening.
+      security: []
+      responses:
+        '200':
+          description: The service is accepting requests.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /dev/tokens:
+    post:
+      tags:
+      - Start here
+      summary: Get a token for a demo user
+      operationId: issueDevToken
+      description: Local assessment issuer. Choose a seeded user by ID. An unknown user gets 404. Copy accessToken
+        into bearer authorization for subsequent calls. The token identifies the caller; the API checks its
+        signature, validity period, issuer, audience and subject. Current permissions come from the database.
+      security: []
+      requestBody:
+        required: true
+        description: Choose a seeded persona.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+            example:
+              userId: alice
+      responses:
+        '200':
+          description: A short-lived token. The example is a placeholder.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+              example:
+                accessToken: example.jwt.placeholder
+                tokenType: Bearer
+                expiresIn: 900
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /notes:
+    post:
+      tags:
+      - Notes
+      summary: Create a private note
+      operationId: createNote
+      description: The caller becomes the sole owner. Omit body to start with empty text. The service assigns
+        the ID.
+      requestBody:
+        required: true
+        description: Start with a title.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNote'
+            example:
+              title: Release checklist
+      responses:
+        '201':
+          description: New note as seen by its owner.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+              example:
+                id: note-42
+                ownerId: alice
+                title: Release checklist
+                body: ''
+                effectiveRole: owner
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    get:
+      tags:
+      - Notes
+      summary: List notes you can read
+      operationId: listNotes
+      description: Includes owned, directly shared and team-shared notes once each with the strongest current
+        role. An empty result is []. Ordering is unspecified.
+      responses:
+        '200':
+          description: Visible notes.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Note'
+              example:
+              - id: note-42
+                ownerId: alice
+                title: Release checklist
+                body: ''
+                effectiveRole: owner
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /notes/{id}:
+    parameters:
+    - $ref: '#/components/parameters/NoteId'
+    get:
+      tags:
+      - Notes
+      summary: Read one note
+      operationId: getNote
+      description: Returns your effective role. Invisible and missing notes have identical 404 status and body.
+      responses:
+        '200':
+          description: Current contents.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+              example:
+                id: note-42
+                ownerId: alice
+                title: Release checklist
+                body: Verify sharing in Postman.
+                effectiveRole: editor
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    put:
+      tags:
+      - Notes
+      summary: Replace title and body
+      operationId: replaceNote
+      description: Owners and editors supply both strings. Send an empty body string to clear it. The last
+        authorized replacement committed wins. A viewer gets 403. An invisible, missing or deleted note gets
+        404.
+      requestBody:
+        required: true
+        description: Replace both writable fields.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceNote'
+            example:
+              title: Release checklist
+              body: Verify sharing in Postman.
+      responses:
+        '200':
+          description: Saved note with caller’s effective role.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Note'
+              example:
+                id: note-42
+                ownerId: alice
+                title: Release checklist
+                body: Verify sharing in Postman.
+                effectiveRole: editor
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags:
+      - Notes
+      summary: Permanently delete a note
+      operationId: deleteNote
+      description: Only the owner can remove the note and all its grants. Deletion is atomic. A later read
+        or deletion by any user gets 404.
+      responses:
+        '204':
+          description: Deleted. Empty response body.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /notes/{id}/grants:
+    parameters:
+    - $ref: '#/components/parameters/NoteId'
+    get:
+      tags:
+      - Sharing
+      summary: Inspect explicit grants
+      operationId: listGrants
+      description: Owner only. Lists one entry per explicitly granted recipient. An unshared note has an empty
+        array. Collaborators see their effective role on the note and get 403 here.
+      responses:
+        '200':
+          description: Explicit grants in unspecified order.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Grant'
+              example:
+              - type: teams
+                recipientId: blue
+                role: editor
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /notes/{id}/grants/{type}/{recipientId}:
+    parameters:
+    - $ref: '#/components/parameters/NoteId'
+    - $ref: '#/components/parameters/Kind'
+    - $ref: '#/components/parameters/RecipientId'
+    put:
+      tags:
+      - Sharing
+      summary: Give or change access
+      operationId: setGrant
+      description: Owner only. Set viewer or editor for a known recipient. Repeating a role is idempotent.
+        Direct grants survive membership changes. Creating or increasing a team grant requires the owner to
+        belong to the team. After leaving, the owner may keep, reduce or revoke the grant. The strongest remaining
+        direct or team role wins on the next request. An unknown recipient gets 404 after the owner check.
+      requestBody:
+        required: true
+        description: Choose the explicit role.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetGrant'
+            example:
+              role: editor
+      responses:
+        '204':
+          description: Grant saved. Empty response body.
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags:
+      - Sharing
+      summary: Revoke one source of access
+      operationId: revokeGrant
+      description: Owner only, including after leaving the team. If the recipient exists, repeating removal
+        returns 204. Other grants still apply. Unknown recipients get 404 after the owner check.
+      responses:
+        '204':
+          description: Grant absent. Empty response body.
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /teams/{teamId}/members/{userId}:
+    parameters:
+    - $ref: '#/components/parameters/TeamId'
+    - $ref: '#/components/parameters/UserId'
+    put:
+      tags:
+      - Membership
+      summary: Add an existing user to a team
+      operationId: addMember
+      description: The caller must be a seeded admin of this team. A non-admin of a known team gets 403. Unknown
+        teams and, after the admin check, unknown target users get 404. Send no body. Repeating an add preserves
+        the current role, including an admin role. Access through this team applies on the next request.
+      responses:
+        '204':
+          description: Member present. Empty response body.
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags:
+      - Membership
+      summary: Remove an ordinary member
+      operationId: removeMember
+      description: The caller must be a seeded admin of this team. A non-admin of a known team gets 403. Unknown
+        teams and, after the admin check, unknown target users get 404. Send no body. Removing an admin, even
+        yourself, gets 403. Removing an already absent ordinary user returns 204. Direct grants and grants
+        through other teams survive.
+      responses:
+        '204':
+          description: Ordinary member absent. Empty response body.
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Paste the accessToken obtained for your local persona.
+  parameters:
+    NoteId:
+      name: id
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: ID returned when the note was created.
+      example: note-42
+    Kind:
+      name: type
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/RecipientType'
+      description: Choose users for a direct grant or teams for a group grant.
+      example: teams
+    RecipientId:
+      name: recipientId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: Seeded user or team ID of the selected type.
+      example: blue
+    TeamId:
+      name: teamId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: ID of the team whose ordinary roster will change.
+      example: blue
+    UserId:
+      name: userId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+      description: ID of an existing seeded user.
+      example: bob
+  schemas:
+    Id:
+      type: string
+      minLength: 1
+      description: Stable, case-sensitive identifier. Treat note IDs returned by the service as opaque.
+    Title:
+      type: string
+      minLength: 1
+      pattern: \S
+      description: Must contain a non-whitespace character.
+    Body:
+      type: string
+      description: Plain text. An empty string is valid.
+    GrantRole:
+      type: string
+      enum:
+      - viewer
+      - editor
+    EffectiveRole:
+      type: string
+      enum:
+      - owner
+      - editor
+      - viewer
+    RecipientType:
+      type: string
+      enum:
+      - users
+      - teams
+    Health:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          const: ok
+    TokenRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - userId
+      properties:
+        userId:
+          $ref: '#/components/schemas/Id'
+    Token:
+      type: object
+      additionalProperties: false
+      required:
+      - accessToken
+      - tokenType
+      - expiresIn
+      properties:
+        accessToken:
+          type: string
+          minLength: 1
+          description: Signed development JWT.
+        tokenType:
+          type: string
+          const: Bearer
+        expiresIn:
+          type: integer
+          minimum: 1
+          description: Lifetime in seconds. Request another token after expiry.
+    CreateNote:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      properties:
+        title:
+          $ref: '#/components/schemas/Title'
+        body:
+          $ref: '#/components/schemas/Body'
+          default: ''
+    ReplaceNote:
+      type: object
+      additionalProperties: false
+      required:
+      - title
+      - body
+      properties:
+        title:
+          $ref: '#/components/schemas/Title'
+        body:
+          $ref: '#/components/schemas/Body'
+    Note:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - ownerId
+      - title
+      - body
+      - effectiveRole
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        ownerId:
+          $ref: '#/components/schemas/Id'
+        title:
+          $ref: '#/components/schemas/Title'
+        body:
+          $ref: '#/components/schemas/Body'
+        effectiveRole:
+          $ref: '#/components/schemas/EffectiveRole'
+    SetGrant:
+      type: object
+      additionalProperties: false
+      required:
+      - role
+      properties:
+        role:
+          $ref: '#/components/schemas/GrantRole'
+    Grant:
+      type: object
+      additionalProperties: false
+      required:
+      - type
+      - recipientId
+      - role
+      properties:
+        type:
+          $ref: '#/components/schemas/RecipientType'
+        recipientId:
+          $ref: '#/components/schemas/Id'
+        role:
+          $ref: '#/components/schemas/GrantRole'
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthorized
+          - forbidden
+          - not_found
+          - unsupported_media_type
+          - internal_error
+        message:
+          type: string
+  responses:
+    InvalidRequest:
+      description: Invalid request.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_request
+            message: Invalid request.
+    Unauthorized:
+      description: A valid bearer token is required.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unauthorized
+            message: A valid bearer token is required.
+      headers:
+        WWW-Authenticate:
+          required: true
+          schema:
+            type: string
+            const: Bearer
+    Forbidden:
+      description: Permission denied.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: forbidden
+            message: Permission denied.
+    NotFound:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: not_found
+            message: Resource not found.
+    UnsupportedMediaType:
+      description: Use application/json.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: unsupported_media_type
+            message: Use application/json.
+    InternalError:
+      description: Internal service error.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: internal_error
+            message: Internal service error.
