@@ -5,6 +5,11 @@ import (
 	"net/http"
 )
 
+// membershipTarget validates the teamId and userId path values for a
+// bodyless membership request. An unknown team returns 404. On a known
+// team, a non-admin gets 403 before the target user is checked. An
+// unknown target returns 404 and a nonempty or unknown body length
+// returns 400.
 func membershipTarget(tx *sql.Tx, r *http.Request, actor string) (string, string, error) {
 	team, target := r.PathValue("teamId"), r.PathValue("userId")
 	var knownTeam, admin bool
@@ -34,6 +39,10 @@ func membershipTarget(tx *sql.Tx, r *http.Request, actor string) (string, string
 	return team, target, nil
 }
 
+// addMember handles PUT /teams/{teamId}/members/{userId}. A team admin
+// can add a known user as an ordinary member. It returns 204 and preserves
+// any existing membership, including an admin role. Team grants apply to
+// the added member on subsequent requests.
 func addMember(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	team, target, err := membershipTarget(tx, r, actor)
 	if err != nil {
@@ -43,6 +52,11 @@ func addMember(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	return reply{status: http.StatusNoContent}, err
 }
 
+// removeMember handles DELETE /teams/{teamId}/members/{userId}. A team
+// admin can remove an ordinary membership. Admin memberships, including
+// the caller's own, return 403. A known user whose ordinary membership
+// is already absent still returns 204. Direct grants and grants through
+// other teams continue to apply.
 func removeMember(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	team, target, err := membershipTarget(tx, r, actor)
 	if err != nil {

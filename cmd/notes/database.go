@@ -11,6 +11,10 @@ import (
 	_ "modernc.org/sqlite"
 )
 
+// schemaV1 creates the tables and seeds the initial roster. Alice and Bob
+// are ordinary members of Blue and Red, Casey administers Blue, Red, and
+// Green, and Devon starts without memberships. Notes belong to users.
+// Deleting a note cascades to its user and team grants.
 const schemaV1 = `
 CREATE TABLE users (id TEXT PRIMARY KEY NOT NULL);
 CREATE TABLE teams (id TEXT PRIMARY KEY NOT NULL);
@@ -47,6 +51,10 @@ INSERT INTO memberships VALUES
 PRAGMA user_version = 1;
 `
 
+// openDatabase opens or creates dir/notes.sqlite, enables foreign key checks,
+// and migrates the schema. The returned handle serializes request transactions
+// so permission checks and writes share a consistent view of access. The caller
+// owns the handle and must close it.
 func openDatabase(ctx context.Context, dir string) (*sql.DB, error) {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, err
@@ -74,6 +82,9 @@ func openDatabase(ctx context.Context, dir string) (*sql.DB, error) {
 	return db, nil
 }
 
+// migrate initializes an unversioned database with schemaV1 in one
+// transaction. It preserves existing version 1 data and returns an error
+// for an unsupported version.
 func migrate(ctx context.Context, db *sql.DB) error {
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {

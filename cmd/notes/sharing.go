@@ -5,12 +5,19 @@ import (
 	"net/http"
 )
 
+// grant is the JSON view of one explicit note permission.
 type grant struct {
-	Type        string `json:"type"`
+	// Type selects the recipient namespace, users or teams.
+	Type string `json:"type"`
+	// RecipientID identifies the user or team within Type.
 	RecipientID string `json:"recipientId"`
-	Role        string `json:"role"`
+	// Role is the explicitly granted viewer or editor role.
+	Role string `json:"role"`
 }
 
+// listGrants handles GET /notes/{id}/grants. It returns 200 with the
+// explicit grants in unspecified order. Only the owner can list them.
+// An unshared note returns an empty JSON array.
 func listGrants(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	n, err := requireNote(tx, r, actor, owner)
 	if err != nil {
@@ -38,6 +45,9 @@ func listGrants(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	return reply{http.StatusOK, grants}, rows.Err()
 }
 
+// checkRecipient resolves type and recipientId from the request path.
+// Only users and teams are valid types. An invalid type returns 400 and
+// an unknown user or team returns 404. Check note ownership first.
 func checkRecipient(tx *sql.Tx, r *http.Request) (string, string, error) {
 	kind, id := r.PathValue("type"), r.PathValue("recipientId")
 	var exists bool
@@ -59,6 +69,11 @@ func checkRecipient(tx *sql.Tx, r *http.Request) (string, string, error) {
 	return kind, id, nil
 }
 
+// setGrant handles PUT /notes/{id}/grants/{type}/{recipientId}. Only the
+// owner can set viewer or editor for a known user or team. Creating or
+// increasing a team grant requires current membership in that team. A
+// former member can still preserve or reduce the existing team grant.
+// Repeating the same grant returns 204, as does any successful change.
 func setGrant(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	n, err := requireNote(tx, r, actor, owner)
 	if err != nil {
@@ -107,6 +122,10 @@ func setGrant(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	return reply{status: http.StatusNoContent}, err
 }
 
+// revokeGrant handles DELETE /notes/{id}/grants/{type}/{recipientId}. The
+// owner can remove a direct or team grant, including after leaving that
+// team. It returns 204 if a known recipient's grant is already absent.
+// Independent grants still contribute to effective access.
 func revokeGrant(tx *sql.Tx, r *http.Request, actor string) (reply, error) {
 	n, err := requireNote(tx, r, actor, owner)
 	if err != nil {

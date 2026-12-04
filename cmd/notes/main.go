@@ -13,6 +13,8 @@ import (
 	"time"
 )
 
+// routes registers the unauthenticated GET /healthz probe.
+// The probe reports that HTTP requests are being served.
 func routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
@@ -22,6 +24,9 @@ func routes() *http.ServeMux {
 	return mux
 }
 
+// main initializes local TLS, the database, and the demo token issuer before
+// serving requests on a loopback address. It logs lifecycle events as JSON
+// to standard output and exits with status 1 on startup or serving failures.
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 	addr := os.Getenv("NOTES_ADDR")
@@ -70,6 +75,8 @@ func main() {
 	}
 }
 
+// dataDirectory returns NOTES_DATA_DIR when set to a nonempty value.
+// Otherwise it returns .local/team-notes relative to the working directory.
 func dataDirectory() string {
 	if dir := os.Getenv("NOTES_DATA_DIR"); dir != "" {
 		return dir
@@ -77,6 +84,9 @@ func dataDirectory() string {
 	return ".local/team-notes"
 }
 
+// apiRoutes binds the health probe and API operations to their HTTP methods
+// and paths. Health and token issuance are public. All other operations
+// use verify to authenticate the bearer token and resolve a user ID.
 func apiRoutes(db *sql.DB, logger *slog.Logger, issue, verify func(string) (string, error)) *http.ServeMux {
 	mux := routes()
 	api := endpoint{db: db, logger: logger, verify: verify}

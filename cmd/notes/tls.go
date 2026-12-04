@@ -15,6 +15,9 @@ import (
 	"time"
 )
 
+// loopbackAddress validates the host in a host:port address. It accepts
+// localhost, 127.0.0.1, and ::1, and normalizes localhost to 127.0.0.1.
+// The caller passes the returned address to the listener to validate the port.
 func loopbackAddress(address string) (string, bool) {
 	host, port, err := net.SplitHostPort(address)
 	if err != nil {
@@ -30,6 +33,9 @@ func loopbackAddress(address string) (string, bool) {
 	}
 }
 
+// localCertificate loads or creates the server certificate and writes the
+// public development CA to dir/ca.pem. Clients use ca.pem to verify the server.
+// The certificate chain and private key persist in dir/server.pem.
 func localCertificate(dir string) (tls.Certificate, error) {
 	bundle, err := loadOrCreateBundle(dir)
 	if err != nil {
@@ -50,6 +56,8 @@ func localCertificate(dir string) (tls.Certificate, error) {
 	return cert, nil
 }
 
+// loadOrCreateBundle reads dir/server.pem, generating it only if missing.
+// Concurrent initializers converge on the first published complete bundle.
 func loadOrCreateBundle(dir string) ([]byte, error) {
 	bundlePath := filepath.Join(dir, "server.pem")
 	bundle, err := os.ReadFile(bundlePath)
@@ -83,6 +91,9 @@ func loadOrCreateBundle(dir string) ([]byte, error) {
 	return os.ReadFile(bundlePath)
 }
 
+// generateBundle creates a development CA and a leaf certificate valid for
+// localhost, 127.0.0.1, and ::1. It returns PEM bytes in leaf, CA, and leaf
+// private key order.
 func generateBundle() ([]byte, error) {
 	caKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
