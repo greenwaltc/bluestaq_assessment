@@ -222,3 +222,56 @@ A note belongs to one user and starts private. Only its owner can delete it or c
 3. **Who controls the team roster?** Anyone who can add a member to Blue can indirectly give that person access to every note shared with Blue. For this assessment, I recommend seeding named users, teams, and memberships so Postman can demonstrate individual and group sharing. Do you want that fixed roster, or should creating teams and adding or removing members be product features? If membership is editable, who may edit it?
 4. **What should a caller learn about a private note?** My proposal is that Alice’s list shows every note she owns or can read, once each. A signed-in outsider who guesses a private note’s ID gets the same `404` as for a missing note. A viewer trying to edit a note they can already see gets `403`. Does that match your expectation for preventing data leaks?
 5. **What should sharing look like in Postman and OpenAPI?** I’d give Alice three actions: list the note’s explicit grants, set a user or team to viewer/editor, and remove that grant. Setting a role twice would be safe, and changing viewer to editor would take one request. Should the full grant list be owner-only, with Bob able to see just his own effective role on the note?
+
+## 2026-12-03 · PRD discussion, round 3
+
+Model `gpt-6.2-astra` · Reasoning effort `high`
+
+### User prompt
+
+Yo, honestly, this is where I’m at with it.
+
+
+
+I agree with all your working assumptions.
+
+
+
+Answers to your questions:
+
+
+
+1. team-level permissions to a specific note are consistent through its lifecycle. For the scope of this project, we will not build out the case where Alice downgrades Bob but the remaining team members have higher privileges. Members can belong to more than one team. Notes can be shared with multiple teams. On one shared note, the team with the highest level ownership to which one specific member belongs should take precedence over other belonging teams.
+2. Alice can share with any known user. Bob retains the direct grant even if the team loses access. For the scope of this project, we will stick with the simpler solution of the fixed roster that you mentioned. A user can own a team (that team's admin) who is capable of editing team membership. There must be at least one admin for every team.
+3. Yes I agree.
+4. Yes.
+
+
+
+next round, playa.
+
+
+
+Follow agents.md
+
+### Assistant progress update
+
+I’ll carry the confirmed sharing rules forward and focus this round on roster changes, grant visibility, and the note CRUD contract.
+
+### Assistant response
+
+**Round 3 — team administration and note CRUD.** I’m carrying forward three confirmed rules: a note has one user owner, overlapping team grants give a member the highest applicable role, and a direct grant survives the loss of team access.
+
+### Working assumptions
+
+- **Use the strongest grant across all sources.** If Bob has direct viewer access, Blue grants viewer, and Red grants editor, Bob can edit. If he leaves Red, his next request has viewer access. The note appears once in his list throughout. I’d use that sequence as a Postman acceptance test.
+- **Team admin and note owner are separate roles.** A Blue admin can manage Blue’s membership. On a note shared with Blue as viewer, that admin is also a viewer unless another grant gives them editor access. Only the note owner can delete it or manage its grants.
+- **A team grant stays uniform across its members.** I read “consistent through its lifecycle” to mean Alice can change or revoke Blue’s grant as a whole. An individual member can gain more access through another grant.
+
+### Questions
+
+1. **What exactly is fixed in the roster?** My reading is that the assessment seeds users, teams, and initial admins. A team admin can then add or remove *existing* users through the API, and those changes survive restart. Is that what you want? The smallest version keeps seeded admins fixed and lets them manage ordinary members. If admins can also promote, demote, or remove other admins, I’d require the API to reject any change that leaves a team with zero admins.
+2. **Which teams may Alice share with?** You’ve settled that she can share directly with any known user. Should she also be able to grant access to any seeded team, or only a team she belongs to? The consequence is that the recipient team’s admins can give future members access to Alice’s note without another action from Alice.
+3. **Who can inspect the sharing list?** I’d let only Alice list and manage the explicit user and team grants. Bob would see his own effective role, such as `editor`, when reading the note. Does that give collaborators enough information, or should they also see who else has access?
+4. **What does saving an edit mean?** I propose `POST /notes` to create and `PUT /notes/{id}` to replace both title and body. A title must contain visible text, and an empty body is valid so someone can save a new idea with just a title. With full replacement and last-write-wins, Bob’s stale save can undo Alice’s newer title even if Bob only intended to change the body. Is that acceptable, or should we use `PATCH` so an omitted field keeps its current value?
+5. **Is deletion permanent?** I propose that an owner’s `DELETE /notes/{id}` removes the note and all its grants together, returns `204`, and makes subsequent reads return `404` for everyone, including the former owner. Is that the behavior you want for v1?
