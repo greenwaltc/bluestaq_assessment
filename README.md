@@ -46,6 +46,16 @@ Expect `{"status":"ok"}`. The `--cacert` argument tells curl to trust the public
 
 The API binds to loopback. Its local issuer lets you act as a seeded persona for the assessment. Press **Ctrl+C** in the first terminal to stop the service. Use `./task dev:run` to start it again. Notes, grants, memberships, and certificate material persist in `.local/team-notes/`. Tokens must be obtained again after restart; the collection handles this.
 
+### Browse the Go API reference
+
+Run this from the repository root to build the reference and open it in your default browser.
+
+```sh
+./task dev:docs
+```
+
+The overview explains how to call the API. Use the declaration index to jump to handlers, types, and helpers. The task uses the pinned Go toolchain and runs independently of the API. On macOS it uses `open`. On Linux it uses `xdg-open`. If your environment has no browser launcher, open the generated `.local/godoc/index.html` manually.
+
 ## Evaluator Review Guide
 
 | Review question | How to evaluate it |

@@ -41,10 +41,10 @@
 //
 // # Follow a request
 //
-// apiRoutes maps requests to handlers. endpoint.run authenticates the caller,
-// opens a request-scoped SQLite transaction, and commits before a success
-// response is sent. requireNote applies the effective role from visibleNotes
-// in that same transaction. Read the private declarations with
-// go doc -all -u -cmd ./cmd/notes for handler contracts and storage behavior.
+// Start with apiRoutes in the declaration index. The endpoint.run method
+// authenticates the caller, opens a request-scoped SQLite transaction, and
+// commits before a success response is sent. requireNote applies the role
+// from visibleNotes in that same transaction. Run ./task dev:docs to browse
+// the reference, or use go doc -all -u -cmd ./cmd/notes in the terminal.
 // The repository's openapi.yaml contains the full wire contract and examples.
 package main

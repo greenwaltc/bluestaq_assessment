@@ -7,6 +7,12 @@ tasks:
       - task: tools:install
       - task: dev:run
 
+  dev:docs:
+    desc: Build and open the Go API reference
+    cmds:
+      - task: tools:install
+      - ./bin/mise exec -- go run ./tools/apidoc
+
   dev:run:
     desc: Run the Go service in the foreground
     cmds:
