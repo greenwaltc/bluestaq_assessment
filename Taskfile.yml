@@ -1,0 +1,23 @@
+version: '3'
+
+tasks:
+  dev:cold-start:
+    desc: Install the pinned tools and start the local service
+    cmds:
+      - task: tools:install
+      - task: dev:run
+
+  dev:run:
+    desc: Run the Go service in the foreground
+    cmds:
+      - ./bin/mise exec -- go run ./cmd/notes
+
+  dev:test:
+    desc: Run unit, integration and regression specs
+    cmds:
+      - ./bin/mise exec -- go test -count=1 ./...
+
+  tools:install:
+    desc: Install the locked project tools
+    cmds:
+      - ./bin/mise install --locked
