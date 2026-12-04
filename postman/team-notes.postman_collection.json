@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "Team Notes · Start here",
+    "name": "Team Notes · HTTPS acceptance",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Start the service from the repository root with `./task dev:cold-start`. When the terminal prints `service.listening`, add `.local/team-notes/tls/ca.pem` as a trusted CA in Postman Settings → Certificates and choose **Run collection** or open the first request and select **Send**. The three passing checks confirm the local service is ready. If you changed NOTES_ADDR, edit the collection variable baseUrl to match."
+    "description": "For a clean assessment run, start the service with ./task dev:cold-start against the fresh seeded data directory. In Postman Settings → Certificates enable CA Certificates and select .local/team-notes/tls/ca.pem (or tls/ca.pem inside NOTES_DATA_DIR). Keep SSL verification enabled. Import this collection and run it in order. Use the collection baseUrl variable for an alternate loopback port. The fixtures create and delete their own notes and restore the seeded memberships they change."
   },
   "variable": [
     {
@@ -13,27 +13,221 @@
   ],
   "item": [
     {
-      "name": "01 · Check that Team Notes is running",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "{{baseUrl}}/healthz",
-          "host": ["{{baseUrl}}"],
-          "path": ["healthz"]
-        },
-        "description": "Run `./task dev:cold-start` in the checkout and leave it running. Select **Send**, then open **Test Results**. Expect HTTP 200 and a JSON status of ok."
-      },
-      "event": [
+      "name": "01 · Start here",
+      "description": "Confirm trusted HTTPS and obtain seeded demo identities. A complete run carries these tokens in its local runtime scope.",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('Service responds with HTTP 200', () => pm.response.to.have.status(200));",
-              "pm.test('Content type is JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.equal('application/json'));",
-              "pm.test('Service reports ok', () => pm.expect(pm.response.json()).to.deep.equal({ status: 'ok' }));"
-            ]
-          }
+          "name": "Check that Team Notes is running",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/healthz",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Ready\", () => { pm.expect(pm.response.json()).to.deep.equal({status:\"ok\"}); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a new token for alice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dev/tokens",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"alice\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Save a short-lived bearer token\", () => { const token = pm.response.json(); pm.expect(token.tokenType).to.equal(\"Bearer\"); pm.expect(token.accessToken).to.be.a(\"string\").and.not.empty; pm.variables.set(\"aliceToken\", token.accessToken); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a new token for bob",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dev/tokens",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"bob\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Save a short-lived bearer token\", () => { const token = pm.response.json(); pm.expect(token.tokenType).to.equal(\"Bearer\"); pm.expect(token.accessToken).to.be.a(\"string\").and.not.empty; pm.variables.set(\"bobToken\", token.accessToken); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a new token for casey",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dev/tokens",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"casey\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Save a short-lived bearer token\", () => { const token = pm.response.json(); pm.expect(token.tokenType).to.equal(\"Bearer\"); pm.expect(token.accessToken).to.be.a(\"string\").and.not.empty; pm.variables.set(\"caseyToken\", token.accessToken); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a new token for devon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dev/tokens",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"devon\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"Save a short-lived bearer token\", () => { const token = pm.response.json(); pm.expect(token.tokenType).to.equal(\"Bearer\"); pm.expect(token.accessToken).to.be.a(\"string\").and.not.empty; pm.variables.set(\"devonToken\", token.accessToken); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an unknown persona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dev/tokens",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\": \"unknown\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

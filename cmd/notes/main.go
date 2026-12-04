@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/tls"
+	"database/sql"
 	"io"
 	"log/slog"
 	"net"
@@ -12,7 +13,7 @@ import (
 	"time"
 )
 
-func routes() http.Handler {
+func routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -45,6 +46,12 @@ func main() {
 	}
 	defer db.Close()
 
+	issue, verify, err := localTokens()
+	if err != nil {
+		logger.Error("Cannot initialize local token issuer", "event_name", "service.issuer.failed")
+		os.Exit(1)
+	}
+
 	listener, err := net.Listen("tcp", addr)
 	if err != nil {
 		logger.Error("Cannot listen; check NOTES_ADDR and port availability",
@@ -52,7 +59,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	server := &http.Server{Handler: routes(), ReadHeaderTimeout: 5 * time.Second,
+	server := &http.Server{Handler: apiRoutes(db, logger, issue, verify), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second,
 		TLSConfig: &tls.Config{Certificates: []tls.Certificate{cert}},
 	}
 	logger.Info("Listening for HTTP requests", "event_name", "service.listening", "address", listener.Addr().String())
@@ -67,4 +74,11 @@ func dataDirectory() string {
 		return dir
 	}
 	return ".local/team-notes"
+}
+
+func apiRoutes(db *sql.DB, logger *slog.Logger, issue, verify func(string) (string, error)) *http.ServeMux {
+	mux := routes()
+	api := endpoint{db: db, logger: logger, verify: verify}
+	mux.HandleFunc("POST /dev/tokens", api.handle(issueDevToken(issue), false))
+	return mux
 }

@@ -78,9 +78,9 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 **Start from** the seeded store, trusted listener, and `TokenRequest`, `Token`, `BearerAuth` and error components in OpenAPI.
 
-- [ ] Implement the shared JSON response and request behavior at the HTTP boundary. For JSON writes require the advertised media type, one object, supported fields and non-null values of the specified types. Keep authentication and resource-level checks ahead of validation that might disclose a note or recipient. Emit the documented JSON error for application failures. A 204 has an empty body.
-- [ ] Implement local `POST /dev/tokens` for seeded identities. Use a maintained JWT library, an explicitly selected signing algorithm and locally protected signing material. Set subject, issuer, audience and short expiry. Validate signature, allowed algorithm, temporal claims, issuer, audience and known subject on protected requests. Construct shared standard-library pointers such as the logger and database handle at the entry point. Model application-specific behavioral dependencies with consumer-owned interfaces. Keep caller identity scoped to the request. A token never supplies note privileges.
-- [ ] Add public health and token requests to the Postman flow and capture tokens in run-local variables. Use synthetic fixtures or a controlled clock for expiration tests. Keep credentials out of exports and logs. [Logging standard](../standards/quality/logging.md)
+- [x] Implement the shared JSON response and request behavior at the HTTP boundary. For JSON writes require the advertised media type, one object, supported fields and non-null values of the specified types. Keep authentication and resource-level checks ahead of validation that might disclose a note or recipient. Emit the documented JSON error for application failures. A 204 has an empty body.
+- [x] Implement local `POST /dev/tokens` for seeded identities. Use a maintained JWT library, an explicitly selected signing algorithm and locally protected signing material. Set subject, issuer, audience and short expiry. Validate signature, allowed algorithm, temporal claims, issuer, audience and known subject on protected requests. Construct shared standard-library pointers such as the logger and database handle at the entry point. Model application-specific behavioral dependencies with consumer-owned interfaces. Keep caller identity scoped to the request. A token never supplies note privileges.
+- [x] Add public health and token requests to the Postman flow and capture tokens in run-local variables. Use synthetic fixtures or a controlled clock for expiration tests. Keep credentials out of exports and logs. [Logging standard](../standards/quality/logging.md)
 
 **Exit evidence.** Over trusted TLS, issue a token for Alice, prove that the authentication boundary resolves Alice, and check unknown persona and bad input responses. Test that a protected test handler rejects missing, expired, invalidly signed, wrong-issuer and wrong-audience tokens with the contract’s 401 and bearer challenge. Reuse that middleware on the real note routes in checkpoint 4.
 
@@ -88,11 +88,11 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | Integrated the local JWT issuer and reusable authenticated request boundary. |
+| Last verification command and result | JWT tests and trusted HTTPS Postman token issuance passed. Denials cover missing tokens, unknown subjects, wrong signature, issuer and audience, and expiry. |
 | Outstanding failure or unrun check | — |
-| Next action | trace issuer configuration, persona lookup and JWT verification. |
+| Next action | Register authenticated private note CRUD. |
 
 ### 4. Private notes
 

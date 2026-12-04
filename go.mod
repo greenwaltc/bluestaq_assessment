@@ -3,6 +3,7 @@ module example.com/team-notes
 go 1.26.0
 
 require (
+	github.com/golang-jwt/jwt/v5 v5.3.0
 	github.com/onsi/ginkgo/v2 v2.25.3
 	github.com/onsi/gomega v1.38.2
 	modernc.org/sqlite v1.38.2
