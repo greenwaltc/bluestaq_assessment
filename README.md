@@ -4,6 +4,14 @@ Team Notes is a local HTTPS REST API for writing private, plain-text notes and s
 
 For example, Alice can give Bob permission to read a release checklist and give his team permission to edit it. When Bob leaves that team, he can still read the checklist through Alice’s direct grant. His next edit is denied, even with the token he used to edit a moment earlier. This take-home project makes that behavior easy to inspect: one Go service, a persistent SQLite database, and a Postman collection that runs the scenario from both users’ perspectives.
 
+## 2-3 Design Choices, and What I would have done given more time.
+
+- Sharing: The highest direct or team grant wins so overlapping memberships behave predictably and a user keeps any access granted independently.
+- Ownership: One user owns each note, and team admins manage membership. I wanted clear accountability for sharing and deletion while keeping team administration simple.
+- Cold start: One command bootstraps and runs the API so a new developer or evaluator can test it from a fresh clone without manual tool setup. Plus one cold start command really helps me with how smooth of a brain I have.
+
+Given more time, I would have production-hardened the API, built a working CI/CD pipeline, and set up automated cloud infrastructure provisioning--all testable locally with Colima (I'm on a Mac) and Kind (kubernetes-in-docker).
+
 ## Quickstart
 
 ### Developer tools

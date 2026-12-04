@@ -2,3 +2,6 @@ $kind: collection
 description: For a clean assessment run, start the service with ./task dev:cold-start against the fresh seeded data directory. In Postman Settings → Certificates enable CA Certificates and select .local/team-notes/tls/ca.pem (or tls/ca.pem inside NOTES_DATA_DIR). Keep SSL verification enabled. Import this collection and run it in order. Use the collection baseUrl variable for an alternate loopback port. The fixtures create and delete their own notes and restore the seeded memberships they change.
 variables:
   baseUrl: https://127.0.0.1:8080
+  noteId: ""
+  retainedId: ""
+  deletedId: ""
