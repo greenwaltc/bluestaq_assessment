@@ -118,10 +118,10 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 **Start from** the PRD access matrix and the note, grant and role schemas. Add each sharing operation together with enforcement on existing CRUD routes.
 
-- [ ] Derive effective access for a given note and caller from owner, explicit user grant and all grants to current teams. Owner takes precedence; otherwise editor outranks viewer. With no path to access, omit the row from a list and conceal it on resource requests. Make list and detail agree. Aggregate or use existence checks so duplicate grant paths yield one note. Return only the caller’s effective role.
-- [ ] Add owner-only grant list, upsert and removal. Validate recipient kind and existence after checking note visibility and owner privilege. A visible collaborator gets 403 on owner operations. A signed-in outsider always gets the canonical 404 for that note. Verify this order even with invalid role input or an unknown recipient.
-- [ ] Compare a requested team grant with its existing value inside the same write transaction. A current team member who owns the note may set either grant. After leaving, the owner may list, retain, reduce or remove the existing grant. Creating or increasing it requires rejoining. For a direct grant, any known user is eligible. Enforce these rules at the moment of mutation and retest overlapping access after each removal.
-- [ ] Add Postman examples for owner-only grant visibility, the direct viewer plus team editor case, idempotent grant updates and surviving direct access. Delete the scenario note at the end so repeat runs start clean.
+- [x] Derive effective access for a given note and caller from owner, explicit user grant and all grants to current teams. Owner takes precedence; otherwise editor outranks viewer. With no path to access, omit the row from a list and conceal it on resource requests. Make list and detail agree. Aggregate or use existence checks so duplicate grant paths yield one note. Return only the caller’s effective role.
+- [x] Add owner-only grant list, upsert and removal. Validate recipient kind and existence after checking note visibility and owner privilege. A visible collaborator gets 403 on owner operations. A signed-in outsider always gets the canonical 404 for that note. Verify this order even with invalid role input or an unknown recipient.
+- [x] Compare a requested team grant with its existing value inside the same write transaction. A current team member who owns the note may set either grant. After leaving, the owner may list, retain, reduce or remove the existing grant. Creating or increasing it requires rejoining. For a direct grant, any known user is eligible. Enforce these rules at the moment of mutation and retest overlapping access after each removal.
+- [x] Add Postman examples for owner-only grant visibility, the direct viewer plus team editor case, idempotent grant updates and surviving direct access. Delete the scenario note at the end so repeat runs start clean.
 
 **Exit evidence.** Use real SQLite rows to cover direct, team, overlapping team and owner access. Test a grant to Devon outside Alice’s teams and denial of a new grant to green. Use fixture membership changes for the departed-owner cases until checkpoint 6 exposes the real roster API. Confirm editors can replace content but cannot delete or delegate. Verify deleting a shared note removes all grant rows in the same commit. Exercise the owner’s team-grant transition table in one focused suite:
 
@@ -137,11 +137,11 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | Effective roles and owner-only grant list, upsert and removal. |
+| Last verification command and result | Go sharing tests and trusted HTTPS Postman grant scenarios passed. SQLite integration tests cover an owner departing a recipient team and cascading note deletion. |
 | Outstanding failure or unrun check | — |
-| Next action | derive the role table tests and share one note directly with Bob. |
+| Next action | Expose admin-only membership and verify same-token changes through HTTPS. |
 
 ### 6. Mutable membership
 

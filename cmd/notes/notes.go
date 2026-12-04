@@ -64,7 +64,12 @@ func requireNote(tx *sql.Tx, r *http.Request, actor string, minimum role) (note,
 const visibleNotes = `
 WITH access AS (
 	SELECT id, owner_id, title, body,
-		CASE WHEN owner_id = ?1 THEN 3 ELSE 0 END AS role
+		CASE WHEN owner_id = ?1 THEN 3 ELSE MAX(
+			COALESCE((SELECT role FROM user_grants WHERE note_id = notes.id AND user_id = ?1), 0),
+			COALESCE((SELECT MAX(g.role) FROM team_grants AS g
+				JOIN memberships AS m ON m.team_id = g.team_id
+				WHERE g.note_id = notes.id AND m.user_id = ?1), 0)
+		) END AS role
 	FROM notes
 )
 SELECT id, owner_id, title, body, role
