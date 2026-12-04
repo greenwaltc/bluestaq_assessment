@@ -275,3 +275,53 @@ I’ll carry the confirmed sharing rules forward and focus this round on roster 
 3. **Who can inspect the sharing list?** I’d let only Alice list and manage the explicit user and team grants. Bob would see his own effective role, such as `editor`, when reading the note. Does that give collaborators enough information, or should they also see who else has access?
 4. **What does saving an edit mean?** I propose `POST /notes` to create and `PUT /notes/{id}` to replace both title and body. A title must contain visible text, and an empty body is valid so someone can save a new idea with just a title. With full replacement and last-write-wins, Bob’s stale save can undo Alice’s newer title even if Bob only intended to change the body. Is that acceptable, or should we use `PATCH` so an omitted field keeps its current value?
 5. **Is deletion permanent?** I propose that an owner’s `DELETE /notes/{id}` removes the note and all its grants together, returns `204`, and makes subsequent reads return `404` for everyone, including the former owner. Is that the behavior you want for v1?
+
+## 2026-12-03 · PRD readiness review
+
+Model `gpt-6.2-astra` · Reasoning effort `high`
+
+### User prompt
+
+Aight, peep dis—dis where my head at wit it.
+
+
+
+I agree with all your assumptions.
+
+
+
+Answers to your questions:
+
+
+
+1. I agree. For the scope of this project, admins will not be able to promote, demote, or remove other admins. I.e., the initial seed set of team admins remains fixed at this stage of the project.
+2. Alice can only grant a team access if she belongs to that team.
+3. Yes. Follow the principle of least privilege everywhere.
+4. Let's go with your POST and PUT suggestion.
+5. Deletion is permanent everywhere.
+
+
+
+I think we're about ready for to create the PRD. What do you think? Do you have any other questions you need answered before implementing?
+
+
+
+Follow agents.md
+
+### Assistant progress update
+
+I’ll check the assessment repo’s PRD record and identify any remaining decisions that would change the API’s behavior.
+
+### Assistant response
+
+**Yes, we’re ready to write the PRD.** I have one remaining product question. Its answer changes who can read a note after a team membership change.
+
+**If Alice shares her note with Team Blue and later leaves Blue, should Blue keep its existing grant?** I recommend **yes**. Alice still owns the note. She can inspect, reduce, or revoke Blue’s grant at any time. She must rejoin Blue before she can increase its access or grant access again after revoking it. That keeps an ordinary roster change from silently withdrawing a note the team relies on. The tradeoff is that Blue’s current and future members can keep receiving access through that grant after Alice leaves.
+
+I’d carry three working assumptions into the PRD:
+
+- **Restart preserves deliberate changes.** Seeding creates the initial roster once. If a team admin removes Bob, restarting the stack must keep him removed. His independent direct note grants still apply.
+- **The mock issuer is a local assessment tool.** Postman can request signed tokens for documented test personas. The HTTPS API validates the token and checks current permissions on every request. The OpenAPI description makes the local identity setup clear to an evaluator.
+- **The demo proves least privilege.** The Postman sequence shows Bob editing through a team grant, falling back to direct viewer access when he loses that membership, and receiving `403` on his next edit using the same token. After Alice revokes his last grant, the note disappears from Bob’s list and a read by ID returns `404`.
+
+If you agree with the Team Blue rule and those assumptions, a **yes** closes the Q&A. The next deliverable is the root `PRD.md`, including the endpoint set, permission matrix, and acceptance scenarios.
