@@ -1,15 +1,10 @@
 # Acceptance
 
-The setup milestone has one public interaction. `GET /healthz` returns HTTP 200, content type `application/json` and the JSON object `{"status":"ok"}`. The Go regression specs also cover an unknown subpath and an unsupported method. [Handler](../cmd/notes/main.go) · [Specs](../cmd/notes/main_test.go)
+Verify the 12 HTTPS operations against the [OpenAPI contract](../openapi.yaml) and the [PRD acceptance scenarios](../PRD.md#acceptance-and-evaluation). Use a disposable seeded data directory so the fixture can change membership and permanently delete the notes it creates.
 
 ## First-run acceptance
 
-1. In a fresh checkout with empty project tool caches and no Mise, Task or Go on PATH, run `./task dev:cold-start` from the repository root.
-2. Wait for the JSON event `service.listening`. Send the health request at the reported address. For the default address, run the imported Postman collection with its bundled `baseUrl`.
-3. Press Ctrl+C and confirm the listener releases its port. Run `./task dev:test` and verify all specs pass.
-
-Verify an address override or invalid setting through the same Taskfile path when startup or configuration changes. An invalid address should exit with a structured `service.listen.failed` event. [Configuration inventory](local-development.md#local-configuration-inventory) · [Verification history](../project_context/EVIDENCE.md)
-
-## Checks as behavior grows
-
-Verify changed Go packages with the affected Ginkgo specs and exercise changed public paths against the running service. Add client-visible assertions to the Postman sequence when it gains new interactions. When storage or team access changes, include the applicable populated-data or access-boundary checks from the testing standard. [Testing standard](../standards/quality/testing.md)
+1. From a fresh clone with empty tool and Go caches, run `./task dev:cold-start`.
+2. Wait for `service.listening` and configure your client to trust the public CA. Run the [Postman collection](../postman/team-notes.postman_collection.json) in folder order. It issues tokens, enforces sharing and deletes the scenario notes.
+3. For a real restart check, run **03 · Prepare restart fixture** with Postman’s **Keep variable values** enabled. Press Ctrl+C, start again using the same data directory and run **04 · Verify restart and clean up**. The fixture identifiers must remain available to the second folder. Verify retained data and access, missing deleted content and restored fixture membership after cleanup.
+4. Run `./task dev:test` and `./bin/mise exec -- go vet ./...`. Verify that Ctrl+C releases the listener. Record the verified host and results. [Verification history](../project_context/EVIDENCE.md)

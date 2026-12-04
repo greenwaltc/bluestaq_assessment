@@ -1,10 +1,10 @@
 # Implement Team Notes v1
 
-**Implementer:** GPT-6.2 Sol · Extra High reasoning effort. **Starting point:** the Go scaffold and the v1 OpenAPI contract at commit `7891db4`. The implementation checkpoints below are pending.
+**Implementer:** GPT-6.2 Sol · Extra High reasoning effort. **Starting point:** the Go scaffold and the v1 OpenAPI contract at commit `7891db4`. All seven implementation checkpoints are complete. Their handoffs record the verification evidence.
 
 Start in the assessment checkout. Run `git rev-parse --show-toplevel`, `git status -sb` and `git log -5 --oneline`. Check that the tree contains the root PRD, OpenAPI file and Task launcher. Read the agent instructions, the active checkpoint and the sections of the contract that it owns. The PRD defines product behavior. OpenAPI defines the wire contract. This guide sequences delivery. Resolve a discrepancy against those sources before changing a public promise. [Agent instructions](../AGENTS.md) · [PRD](../PRD.md) · [OpenAPI](../openapi.yaml)
 
-At the starting revision, `./task --list`, `./task dev:test` and `./bin/mise exec -- go vet ./...` passed on Apple Silicon macOS. The current Postman collection exercises HTTP health only. This is baseline evidence; the HTTPS and authorization checks below belong to future implementation.
+At the starting revision, `./task --list`, `./task dev:test` and `./bin/mise exec -- go vet ./...` passed on Apple Silicon macOS. At that revision the Postman collection exercised HTTP health only. The handoffs below record the later HTTPS, authorization and persistence checks.
 
 ## Stop and resume
 
@@ -181,8 +181,8 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | All v1 operations and repeatable collection at fd541d9. The ordered fixture includes optional Prepare and Verify restart folders. |
+| Last verification command and result | Fresh macOS ARM64 clone launched without Mise, Task or Go on PATH. Two Newman runs passed 72 requests and 177 assertions each. Across a real restart, Prepare passed 20 assertions and Verify passed 25. Go tests, vet and live owner/viewer Swagger UI checks passed. |
 | Outstanding failure or unrun check | — |
-| Next action | inventory the acceptance rows against the tests and collection folders. |
+| Next action | Implementation complete. Use the verification history when reviewing or extending v1. |

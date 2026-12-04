@@ -4,7 +4,7 @@
 
 Team Notes lets a person write a private note, share it with named people or teams, and withdraw access later. The owner controls who can read and edit each note. A teammate can use one list to find everything they can currently read.
 
-This document defines the target product. The current scaffold runs a Go service with a health probe. The evaluator’s path through the finished product is to start the stack with one task, import the Postman collection, and run a sharing scenario across several identities. For current implementation and verified platforms, see the [handoff](project_context/STATUS.md).
+This document defines the target product. The API and assessment fixtures are implemented. The evaluator’s path through the finished product is to start the stack with one task, import the Postman collection, and run a sharing scenario across several identities. For current implementation and verified platforms, see the [handoff](project_context/STATUS.md).
 
 ## User journeys
 

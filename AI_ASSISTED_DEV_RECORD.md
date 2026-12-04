@@ -373,3 +373,43 @@ The contract covers all 12 PRD operations and passed OpenAPI validation. Postman
 The guide has seven pending checkpoints. Each records completed work, the commit or unfinished diff, verification results, and the next action. Sol can start at **Checkpoint 1: Local HTTPS** or resume from the first active checkpoint.
 
 The existing health scaffold passed its Go tests and vet. The v1 API scenarios are acceptance gates for implementation.
+
+## 2026-12-03 · Implement Team Notes v1
+
+Model `gpt-6.2-sol` · Reasoning effort `xhigh`
+
+### User prompt
+
+Say less, bro—dis how we movin’ forward.
+
+It's time for you, GPT 6.2 Sol... don't fail me dawg. I need u. Proceed to follow the implementation guide just created.
+
+Final acceptance criteria: I should be able to, assuming from cold-start with no dependencies set up, start the whole API with one Taskfile task command. Then, I should be able to import the postman configuration into postman and the test fixtures should run without failure.
+
+Follow agents.md
+
+### Assistant progress updates
+
+I’ll start with the assessment checkout and its checkpoint guide, then work through the API and verify the full cold-start and Postman flow from a fresh clone.
+
+Local HTTPS passed the Postman smoke test with certificate verification enabled. Restart reused the same CA, and a client using an unrelated CA rejected the connection. I’m moving on to persistence and authentication.
+
+All 12 operations are implemented. The Go tests and Postman sharing scenarios passed, including the owner leaving a recipient team and a member losing edit access with the same token. I’ll now verify the complete collection and a real restart from a clone with empty caches.
+
+A fresh clone started with no Mise, Task, or Go on `PATH`. The full collection passed twice with 177 assertions per run. I also stopped the service between the restart folders and verified that the note, grants, membership change, and deletion survived. The OpenAPI explorer confirmed an owner could share a note and a viewer could read it.
+
+### Assistant response
+
+Implemented all 12 Team Notes API operations and completed all seven checkpoints.
+
+Start from the assessment repository root with:
+
+```sh
+./task dev:cold-start
+```
+
+Once the service is listening, add `.local/team-notes/tls/ca.pem` in Postman’s CA Certificates settings, import the [collection](postman/team-notes.postman_collection.json), and choose **Run collection**.
+
+On a fresh Apple Silicon macOS clone with empty caches, the collection passed twice in Postman’s Newman runner with **72 requests and 177 assertions per run**. The split restart check passed, and the Go tests and `go vet` passed. [Verification history](project_context/EVIDENCE.md)
+
+Development tokens are issued again after a restart. Notes, grants, membership, and the local CA persist.
