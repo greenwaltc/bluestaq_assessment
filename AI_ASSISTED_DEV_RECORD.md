@@ -168,3 +168,57 @@ I’ll check the assessment repo’s instructions and existing decisions, then u
 3. **Which powers can Alice delegate?** My starting proposal is that a viewer can read, an editor can also change content, and only the owner can grant access, revoke it, or delete the note. Which of those rules would you change?
 4. **What do you mean by “at the database entity level”?** Would it satisfy the requirement if permissions are stored per note and the API enforces them on **every** list, read, update, and delete? Or must the database itself reject unauthorized rows even if application code forgets a check? I’d favor SQLite for the first interpretation and consider PostgreSQL with row-level security for the second.
 5. **What belongs in the first note?** Would a title and plain-text body cover the demo? And if Alice and Bob edit the same note from stale copies, should the second save overwrite the first or return a conflict? Leaving live updates out still leaves that product decision.
+
+## 2026-12-03 · PRD discussion, round 2
+
+Model `gpt-6.2-astra` · Reasoning effort `high`
+
+### User prompt
+
+I don't think we need a full Oauth flow, based on what you've said. I would like pointers to standard library fields so that one implementation source of a dependency is used everywhere, so that customizations are affected at all calls and I don't have to change every call reference.
+
+
+
+Other than that, I agree with all your assumptions.
+
+
+
+Answers to your questions:
+
+
+
+1. Establish teams as a concept represented in the database that users can belong to. Don't assume another user besides Alice can automatically see the note just because Bob belongs to the same team. Alice would need to give explicit viewer or editor permission to the team **group** and also have the capability to give permissions to individual team members (users). Alice herself is the admin of the note, and only she has the 'delete' privilege.
+2. For the scope of this project, we won't implement notes belonging to teams. Each note belongs to one user. Else, we introduce unneeded complexity.
+3. That pretty much sums it up. I agree, home boy.
+4. Yeah let's not worry about permissions at the database entity level itself. For simplicity, let's control access and permissions to endpoints themselves, making sure no data bleeds among requests.
+5. Title and plain-text body is supremely sufficient for this initial scope. Follow last-overwrite-persistence model, so Bob's edit would be persisted. Implementing note edit live updates and conflict resolution is out-of-scope for this project.
+
+
+
+Continue with the next round.
+
+
+
+Follow agents.md
+
+### Assistant progress update
+
+I’ll use your ownership and sharing rules as the baseline for this round and record the exchange in the assessment repo.
+
+### Assistant response
+
+A note belongs to one user and starts private. Only its owner can delete it or change sharing. A grant can give a user or a team viewer or editor access. For title and plain-text body edits, the last authorized write committed wins. **Round 2 is about what happens when grants overlap or team membership changes.**
+
+### Working assumptions
+
+- A JWT identifies the caller. On each request, the API checks that caller’s access to the **specific note**, including when listing notes. This lets a grant change take effect while Bob’s existing token is still valid.
+- Team membership is current. If Alice shares a note with Team Blue, a new Blue member gains that team’s access on their next request. A departing member loses that source of access. Alice keeps ownership if she leaves Blue.
+- I’ll carry forward your Go dependency rule. The entry point creates shared standard-library dependencies such as `*slog.Logger` and `*sql.DB` and passes those pointers to consumers. Application-specific behavioral dependencies use interfaces.
+
+### Questions
+
+1. **What happens when grants overlap?** Suppose Blue can edit and Bob also has a direct viewer grant. I recommend that the strongest active grant wins, so Bob can edit. Removing his direct grant would still leave him able to edit through Blue. Is that right, or does Alice need a way to exclude or downgrade one member of a shared team?
+2. **Who is eligible for direct sharing?** Can Alice share with any known user, or only someone who shares a team with her? If Bob receives a direct grant as her teammate and later leaves their last shared team, should that direct grant survive? This determines whether removing Bob from a team is enough to cut off access.
+3. **Who controls the team roster?** Anyone who can add a member to Blue can indirectly give that person access to every note shared with Blue. For this assessment, I recommend seeding named users, teams, and memberships so Postman can demonstrate individual and group sharing. Do you want that fixed roster, or should creating teams and adding or removing members be product features? If membership is editable, who may edit it?
+4. **What should a caller learn about a private note?** My proposal is that Alice’s list shows every note she owns or can read, once each. A signed-in outsider who guesses a private note’s ID gets the same `404` as for a missing note. A viewer trying to edit a note they can already see gets `403`. Does that match your expectation for preventing data leaks?
+5. **What should sharing look like in Postman and OpenAPI?** I’d give Alice three actions: list the note’s explicit grants, set a user or team to viewer/editor, and remove that grant. Setting a role twice would be safe, and changing viewer to editor would take one request. Should the full grant list be owner-only, with Bob able to see just his own effective role on the note?
