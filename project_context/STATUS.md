@@ -4,7 +4,7 @@
 
 | Area | State |
 |---|---|
-| Product requirements | The [v1 PRD](../PRD.md) captures the agreed API behavior, role matrix and acceptance scenarios. Feature implementation is pending. |
+| Product requirements | The [v1 PRD](../PRD.md) captures the agreed API behavior, role matrix and acceptance scenarios. The [OpenAPI contract](../openapi.yaml) defines all 12 operations. The [Sol implementation guide](../project_plan/implementation-guide.md) starts at checkpoint 1. Feature implementation is pending. |
 | Service | The service starts from one Taskfile task and exposes `GET /healthz`. Note CRUD, persistence and team sharing are the next product milestones. [Project map](../project_plan/README.md) |
 | Toolchain | Cold start, shutdown and all four Ginkgo/Gomega specs were verified from a fresh Apple Silicon macOS clone. Intel macOS and both locked Linux architectures still need runtime verification. [Verification history](EVIDENCE.md) |
 | Postman | The importable health collection passed all three Newman assertions against the running scaffold. [Quick start](../README.md#try-it-in-postman) |

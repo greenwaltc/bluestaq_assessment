@@ -4,6 +4,7 @@ Team Notes is a REST service for notes shared among team members. The Go scaffol
 
 | Area | Start here |
 |---|---|
+| v1 API and implementation checkpoints | [OpenAPI contract](../openapi.yaml) · [Implementation guide](implementation-guide.md) |
 | Service entry point and ownership | [Architecture](../standards/engineering/architecture.md) |
 | Developer commands and settings | [Local development](local-development.md) |
 | Observable behavior and verification | [Acceptance](acceptance.md) |

@@ -345,3 +345,31 @@ I’ll write the PRD in `~/projects/bluestaq_assessment` and check its endpoint 
 Created and committed the [Team Notes PRD](PRD.md). It covers note CRUD, team membership, the permission matrix, persistence, HTTPS and JWT authentication, and the Postman and OpenAPI deliverables.
 
 The acceptance scenarios include the agreed Team Blue rule, revocation with an existing token, and persistence across restarts. Route spellings and JSON field names that weren’t settled in the discussion are labeled as proposed conventions. The API implementation is still at the health-check scaffold.
+
+## 2026-12-03 · OpenAPI contract and resumable implementation guide
+
+Model `gpt-6.2-astra` · Reasoning effort `high`
+
+### User prompt
+
+Mane, check it—this what we boutta get into next.
+
+Create the API contract as an OpenAPI document. Then, iteratively build a detailed implementation guide document for consumption by GPT 6.2 Sol - Extra High. Include encapsulated checkpoints for the implementing model to update as it works and enable model stop-restart. (The checkpoints are also to help Sol not get lost in the sauce).
+
+Follow agents.md
+
+### Assistant progress updates
+
+I’ll check the PRD and repository instructions, write the OpenAPI contract, then build the implementation guide around verifiable checkpoints that a fresh Sol session can resume.
+
+The OpenAPI validator accepted the contract, and Postman’s converter imported all 12 operations. I’ll now build the guide around those operation IDs and check that each checkpoint has a testable exit condition and a place to record unfinished work.
+
+### Assistant response
+
+Created the [OpenAPI contract](openapi.yaml) and the [implementation guide for GPT-6.2 Sol at Extra High](project_plan/implementation-guide.md).
+
+The contract covers all 12 PRD operations and passed OpenAPI validation. Postman’s converter imported all 12 requests. The contract also fixes the demo roster, token response fields, and local CA path so the implementation and evaluator walkthrough use the same values.
+
+The guide has seven pending checkpoints. Each records completed work, the commit or unfinished diff, verification results, and the next action. Sol can start at **Checkpoint 1: Local HTTPS** or resume from the first active checkpoint.
+
+The existing health scaffold passed its Go tests and vet. The v1 API scenarios are acceptance gates for implementation.

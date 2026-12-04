@@ -1,6 +1,6 @@
 # Team Notes
 
-The [Product Requirements Definition](PRD.md) describes the v1 service. The commands below run the current scaffold.
+The [Product Requirements Definition](PRD.md) describes the v1 service. Import the [OpenAPI contract](openapi.yaml) to explore the planned API. The [implementation guide](project_plan/implementation-guide.md) tracks delivery. The commands below run the current scaffold.
 
 ## Start the service
 
