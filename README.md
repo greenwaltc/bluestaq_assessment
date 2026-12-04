@@ -1,5 +1,7 @@
 # Team Notes
 
+The [Product Requirements Definition](PRD.md) describes the v1 service. The commands below run the current scaffold.
+
 ## Start the service
 
 From the repository root, run one task.

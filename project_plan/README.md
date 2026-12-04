@@ -1,6 +1,6 @@
 # Team Notes project plan
 
-Team Notes is a REST service for notes shared among team members. The Go scaffold currently supports local startup and a JSON health probe. The product direction is note CRUD and team sharing. API details, data storage and access rules belong to the milestones that introduce them.
+Team Notes is a REST service for notes shared among team members. The Go scaffold currently supports local startup and a JSON health probe. The [Product Requirements Definition](../PRD.md) sets the v1 note operations, sharing rules, SQLite persistence and evaluator acceptance scenarios.
 
 | Area | Start here |
 |---|---|
