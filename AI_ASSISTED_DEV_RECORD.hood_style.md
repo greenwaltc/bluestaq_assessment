@@ -1,283 +1,163 @@
-# Building Team Notes with AI, in plain talk
+# The Book of Receipts, or How Bob Lost Custody of a Grocery List
 
-## 2026-12-03 · Getting the project on its feet
+*A Team Notes spoof in nine sittings. Everybody got a story. Git kept the receipts.*
+
+## 2026-12-03 · One button, big dawg
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** Aight, peep game. My people need somewhere to scribble a note, read it, fix it, and chuck it when it's old news. We buildin' it in Go. I want the next homie to come through with a clean laptop, push *one button*, and be in business. Don't hand that man a socket wrench and three hours of homework.
 
-Aight, here's the play. My crew needs a place to keep and share notes. We're building the part other programs can talk to, called an API. Here's how I want it to go down.
+Mise can fetch the tools. Put the big moves up top in the Taskfile and the little errands underneath. Go see how the folks over at `~/projects/discoveri` run they shop. Read their `AGENTS.md`. Bring home the house rules that fit us. Every time a little piece works on its own, save it in Git while it's still hot. Change the play, change the paperwork.
 
-- Give folks the usual four moves over the web. Make a note, read it, change it, and delete it. That's what folks mean by CRUD on a REST API.
-- Write the thing in Go. Let's keep the pile of extra software small.
-- Anybody on the crew with a machine that can handle it should be able to run it. Use Mise to get everybody the right tools.
-- Ride over to `~/projects/discoveri` and start with `AGENTS.md`. Bring back the house rules, how the crew tracks where it left off, and how it writes down big decisions and the reasons behind them. Make all that fit *this* job.
-- Put the commands in a Taskfile. Put the big jobs that call a bunch of little jobs up top. Somebody getting their first copy of the project should have an easy first run.
-- As you go, check that each piece works, that the pieces work together, and that old problems stay fixed. Use Ginkgo and Gomega for those checks.
-- When the project moves, the docs move with it. Follow `AGENTS.md`.
-- Every time you finish a small piece that works on its own, save that step in Git with a message that says what you did.
-- Keep the Postman setup ready to go as we build. That's the app we'll use to send a whole run of requests. The new person should be able to import our setup, see what to click, and roll.
-- Keep my prompts, your replies, and which AI model and thinking level you used in `AI_ASSISTED_DEV_RECORD.md`. The people grading this thing are gonna read it.
+Get Ginkgo and Gomega to check the little pieces, the whole outfit, and whatever we swore we fixed last Tuesday. Set up Postman so the new kid can open it and see what to press. And write down what I said, what you said, which robot said it, and how hard its little forehead was wrinklin'. Somebody's grading us.
 
-For today, just get us on our feet. I should be able to show up with none of those tools installed, run one Taskfile job, and see the Go program start. The actual note business comes later. Let's get it.
+Today? Just get the motor to turn over. Ain't nobody asked you to upholster the seats.
 
-### Word from the assistant along the way
+**The bot, sleeves rolled up.** Discoveri's got a book of commands, a book of “why we did that,” and a little note for whoever takes the next shift. I can work with that. I'll leave the starter in the box. For now you knock, the service hollers “I'm up.” That'll give Postman somebody to talk to.
 
-First I'm checking Discoveri's rules and what's already in this folder. Then I'll get the smallest Go program running and try the command like somebody walking in fresh.
+**The bot, later.** Four checks from Ginkgo, three from Postman. All good. Now lemme try it on a fresh copy with empty pockets. No Go, no Mise, no Task sittin' around quietly doin' me favors.
 
-Discoveri puts the commands in the README, the big decisions in little write-ups called ADRs, and the test results in a handoff for the next person. I'll bring that over. I'll put a starter right in the project so you can run that first command before you've got Mise, Task, or Go. Postman gets one real thing to ask the service for now. “You up?”
-
-The Taskfile starts the service. All four Ginkgo checks came back clean. Newman, the tool that runs Postman checks from the command line, tried the live service and got all three answers it expected. Next I'm trying it on a fresh copy, with the tool and Go caches empty and none of those three programs on the command search path (`PATH`).
-
-### What the assistant came back with
-
-From the project's top folder, run this.
+**The receipt.** Stand in the project's front room and hit this.
 
 ```sh
 ./task dev:cold-start
 ```
 
-It gets the exact tool versions we picked and starts Go. Hit the health check and you should see `{"status":"ok"}`. That's the one thing the service answers so far. Press Ctrl+C when you're done. [Health check](http://127.0.0.1:8080/healthz)
+It fetches the gear and wakes the thing up. Knock on its door and it says `{"status":"ok"}`. That's its whole vocabulary. Ctrl+C puts it to bed. Tried the whole move from scratch on an Apple Silicon Mac. Intel Macs and Linux got their sizes written down, but ain't nobody tried the shoes on 'em yet. [Knock on the door](http://127.0.0.1:8080/healthz)
 
-I tried that first run on a fresh copy on an Apple Silicon Mac, empty caches, no Mise, Task, or Go on `PATH`. Four out of four Ginkgo/Gomega checks and three out of three Postman checks passed. We picked tool versions for Intel Macs and Linux too. Those machines still need a test run.
+Wanna see the receipts yourself? Hit `./task dev:test`, or keep the thing awake, open the collection in Postman, and press **Run collection**. Each working piece got its own save in Git. Even this conversation got a paper trail. [Postman collection](postman/team-notes.postman_collection.json) · [Original receipts](AI_ASSISTED_DEV_RECORD.md)
 
-Wanna check it yourself? Run `./task dev:test`. Or, with the service up, import our setup in Postman and hit **Run collection**. [Postman collection](postman/team-notes.postman_collection.json)
-
-I saved each working step on its own in Git. Your ask, my replies, and which model and thinking level handled it are in the log. [AI development record](AI_ASSISTED_DEV_RECORD.md)
-
-## 2026-12-03 · Bring the actual words over
+## 2026-12-03 · The Great Empty Binder Caper
 
 Model `gpt-6.2-sol` · Reasoning effort `xhigh`
 
-### What I asked
+**Me.** Cuz. When I said “bring the cookbook over,” what possessed you to come back with a three-ring binder and the smell of somebody else's chicken? I wanted the *recipes*. Get back over to Discoveri, bring the good pages, and season 'em for our kitchen. Silly goose. Who keeps sellin' you this juice?
 
-C'mon, silly goose. I asked you to bring over the good stuff *inside* the docs in `~/projects/discoveri`. You gave me the folders. Take the parts that fit and rewrite 'em for our project and our tools. Put down that silly goose juice and make it right.
+**The bot.** Fair. I gave you the short version of the short version. Lemme bring over who does what, how we change a setting, who checks the work, what gets written down when the thing runs, and which chores kick off other chores. I'll use our actual Go starter, our address setting, and our Postman check in the examples.
 
-### Word from the assistant along the way
+**The bot, halfway out the door.** Pages are in. Finna check the links and see if them commands do what I said they do—
 
-I boiled Discoveri's advice down too far. I'll bring the relevant sections across and fit them to Go, Mise, Task, Ginkgo, and Postman.
+*Turn cut off right there. No final word from the goose.*
 
-The rules now say who owns what, where settings go, how we review and test work, what the program records while it runs, and how the Taskfile commands fit together. The examples use our Go startup code, the `NOTES_ADDR` address setting, and Postman's quick “does it run?” check. I'll check the links and try the commands against what we've built.
-
-### Where that reply ended
-
-This turn got cut short before the assistant gave a final answer.
-
-## 2026-12-03 · Get back in the right folder
+## 2026-12-03 · Right binder, wrong crib
 
 Model `gpt-6.2-sol` · Reasoning effort `xhigh`
 
-### What I asked
+**Me.** Big dawg. Read me the address on that porch.
 
-Silly goose, you were working in the wrong spot again. I took the other folder out of the Codex project. Go finish bringing those docs over.
+**The bot.** …
 
-### Word from the assistant along the way
+**Me.** Mmm-hmm. I took the other folder off your map. Take them docs to the *assessment*.
 
-Let me check which copy I'm standing in and see what edits already made it here.
+**The bot.** Found our spot. `~/projects/bluestaq_assessment`. Starter's here. Hookup to GitHub's here. Beautiful stack of freshly written instructions is, regrettably, across town.
 
-Found it. `~/projects/bluestaq_assessment` has our starter program and the connection to GitHub. The draft's sitting in another workspace. I'll bring it here and check it right here.
+**The receipt.** Brought the pages home and saved 'em in Git. Crew rules, code rules, how to read the logs, how to work the tools, where the next shift picks up, and why we set the place up like this. [House rules](AGENTS.md) · [Standards](standards/README.md) · [Why we did it that way](project_context/decisions/README.md)
 
-### What the assistant came back with
+Four Go checks passed, Postman hit all three, and `go vet` had no beef with the code. Told the service to answer at a different address and it did. Gave it a busted address and it stopped like it should. Hit Ctrl+C and it went home. Quite a day for a machine whose only line is “I'm up.” [Receipts](project_context/EVIDENCE.md)
 
-I brought the Discoveri docs into `~/projects/bluestaq_assessment` and saved the change in Git there.
-
-We've got the agent settings, how reviews work, the rules for Go code and logs, guides for Mise, Task, and Postman, and a handoff we can keep fresh. We also wrote down why startup, settings, and logging work the way they do. [Agent instructions](AGENTS.md) · [Standards](standards/README.md) · [Decision records](project_context/decisions/README.md)
-
-All four Ginkgo/Gomega checks passed. Go's code checker, `go vet`, came back clean, and Postman went three for three. I changed the address the service listens on, tried a bad address to make sure startup failed, and checked that Ctrl+C shut it down. [Verification history](project_context/EVIDENCE.md)
-
-## 2026-12-03 · Talking through the plan, round one
+## 2026-12-03 · First sit-down at the corner store
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** Put the hammer down, fam. First we talk. Each round, tell me what you been assuming, ask me what you need to know, and remember what I already told you. If my idea got a hole, stick your finger through it. When I say we're straight, put the whole deal in `PRD.md` up front. That's our written agreement on what we're building.
 
-Hold up on building, homie. First we're gonna work out what this thing needs to do. We'll put that in a Product Requirements Definition, or PRD. We can leave live updates and the WebSocket connections that carry 'em for another day.
+Notes gotta survive somebody pullin' the plug. I know SQLite, PostgreSQL, and MySQL. Pick something light. Figure out who you are and whose stuff you can touch. Maybe the file cabinet itself needs a lock on each drawer? Hear me out on that. Keep the web side simple, keep a readable trail, and put our conversations in a sealed envelope called HTTPS. Homemade seal's fine for practice. Postman could use a little desk that hands out pretend ID cards. If we need a whole DMV, forget I said it.
 
-Let's go back and forth. Each round, tell me what you're taking for granted and ask me what we still gotta settle. Build on every answer I give you. Push back if my idea's shaky, and bring up other ways worth trying. I'll call it when we're done. Then write the plan in `PRD.md` at the top of the project.
+Make the working pieces easy to swap. The little bundles just carryin' data can stay plain. We pass slips called JSON back and forth. Help me pick what people can ask for, and write a menu called OpenAPI that a regular person can click through. Live updates can take the day off. Follow the house rules.
 
-Here's where my head's at.
+**The bot.** Checked the house book. One shop, one machine? SQLite. It's a file. Give it a shelf that survives clean-up and see if both the note *and the guest list* stay put when the lights come back. It takes one writer at a time. If we open a chain of stores, or need the cabinet to enforce them locks itself, we talk again. Go already knows how to answer the door, seal the envelope, and write down what happened in labeled boxes. Postman can learn our local seal and still check it every time. [SQLite's take](https://www.sqlite.org/whentouse.html) · [Go's door service](https://pkg.go.dev/net/http) · [Go's logbook](https://pkg.go.dev/log/slog)
 
-- We need somewhere to keep notes when we shut everything down and start back up. Give me something light and easy to plug in. I know SQLite, PostgreSQL, and MySQL.
-- Figure out who's asking and what they're allowed to see or change. Maybe we gotta put a lock on each record in the database itself? Talk me through that.
-- I'm flexible on what Go uses to answer web requests. Keep it simple and give me logs with labeled details so we can look things up.
-- Use HTTPS so traffic travels over a protected connection. Homemade certificates and test ID passes called JWTs are fine to get us rolling. Maybe give Postman a little stand-in for an OAuth service that hands out passes. If that's a whole other project, park it.
-- Don't weld a chunk of Go code to one specific version of another chunk unless that other thing just holds data.
-- Requests and answers carry JSON, so the bits of Go that handle them gotta be able to read and write that format.
-- Help me pick the full set of things people can ask the API to do.
-- Write those down in OpenAPI. Somebody should be able to load the file in an app, click around, and understand the deal.
+Give Bob a signed pass with a time limit. The pass says “this is Bob.” We still look at today's list to see what Bob can touch. As for the code, I hear you on swappin' out the parts that do work. Can everybody point to one shared logbook and one shared hookup to the cabinet?
 
-Hit me with the questions. Follow `AGENTS.md`.
+**The bot pulls up a milk crate.** Say Alice writes “bring ice” on a slip. Five things, then I'll let you get back to your chips.
 
-### Word from the assistant along the way
+1. Does Bob get to read that just 'cause he runs with Alice? Or does she gotta invite him? For the demo she could let him read, catch him tryin' to edit, then take the invite back.
+2. Alice leaves the crew. Whose slip is it now?
+3. Is “viewer” allowed to look, “editor” allowed to write, and Alice the only one who can pass it around or tear it up?
+4. Can the person at the counter check each slip every time, even when handing out a list? Or does the cabinet gotta stop 'em if they mess up? For that second one I'd look at PostgreSQL.
+5. Title and a few lines enough? If Alice and Bob both scribble on an old copy, does the last one to the counter win, or we makin' 'em settle it in the parking lot?
 
-I'll look up the rules and decisions already in the assessment project so our first round starts from what the crew knows.
-
-### What the assistant came back with
-
-Who owns a note, and who gets to do what with it? Settle that and we can work out what to store, what requests we need, and what the Postman demo should prove. I'm taking REST, JSON, HTTPS, and an OpenAPI file you can click through as givens. We'll skip live updates and write `PRD.md` in the top folder when you call time.
-
-### What I'm taking for granted
-
-- **Where the notes live.** For one Go service on one machine, I'd pick SQLite. Keep its file somewhere permanent, clear of the throwaway build files. Shut everything down, bring it back up, then check that both the note *and who it's shared with* are still there. SQLite takes writes one at a time. Several machines sharing that file or the database having to police each user's access would give me reason to rethink it. [SQLite's advice](https://www.sqlite.org/whentouse.html)
-- **Web traffic and logs.** The Go tools we already have can do the job. `net/http` sends requests to the right place and handles secure connections. `log/slog` writes logs in JSON. I'm figuring we can teach Postman to trust our local certificate and leave its security check switched on. [Go web server](https://pkg.go.dev/net/http) · [Go logging](https://pkg.go.dev/log/slog)
-- **Who's asking.** A little local service can hand Postman a signed, short-lived JWT for a named test user. The API checks the signature, then checks what that person can do with *this note right now*. Take away Bob's access and the very next request feels it, even if his pass still has time on it. A full OAuth setup makes sense if the sign-in or letting an app act for somebody is part of the test.
-- **How the code fits together.** I'm hearing that a piece that handles a request should be able to use any note store or pass checker that does the agreed job. The Go structs carrying JSON can just hold data. We still gotta settle if that flexibility applies to built-in tools too, like a shared logger (`*slog.Logger`) or database connection manager (`*sql.DB`).
-
-### What I need to know
-
-1. What should the grader see? Say Alice makes a private note, lets Bob read, Bob's edit gets bounced, then Alice takes back his access and his next read gets bounced too. Sound right? Or does being on Alice's team get Bob in automatically?
-2. Whose note is it? If Alice leaves the team, who keeps the note, and can Bob still read it? That answer tells us whether Alice or the team owns it.
-3. Which powers can Alice hand out? I'm thinking viewers can read, editors can change the words too, and the owner alone handles sharing and deletion. What would you change?
-4. How deep does the lock go? Is it enough to store the rules for each note and have the API check every list, read, edit, and delete? Or should the database itself stop a bad read even if the app misses it? I'd use SQLite for the first setup and look at PostgreSQL's per-row locks on access for the second.
-5. Will a title and plain text do? If Alice and Bob both open the same old copy and save different edits, does the last save win, or should the second person hear there's a conflict?
-
-## 2026-12-03 · Talking through the plan, round two
+## 2026-12-03 · Bob claims he knows the owner
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** Skip the DMV. And yeah, everybody use the same logbook and the same hookup. I ain't walkin' round changing sixteen clocks 'cause the one on the stove is fast.
 
-We can skip the full OAuth sign-in. For Go's built-in tools, let everybody point to the same one. That way I tweak it once and every part that uses it picks up the change. I'm with you on the rest.
+Keep a real list of teams and who's on 'em. Alice owns her slip. Bob says “I know Alice.” Congratulations, Robert. We all know Alice. She still gotta give you the nod. She can give one person or a whole crew readin' rights or writin' rights. Only she can share it or trash it. One owner per slip.
 
-1. Keep teams and who's on 'em in the database. Just 'cause Bob runs with Alice doesn't mean he gets to peek. Alice can give a whole team or one person permission to read or edit. She runs her note. Only she can delete it.
-2. One person owns each note. Team-owned notes get too messy for this gig.
-3. You got the powers right, homie.
-4. Let the API check what folks can do each time somebody asks for something. Keep one person's stuff from slipping into somebody else's answer. We can skip a second set of locks inside the database.
-5. Title and plain text is plenty. Whoever's allowed to edit and gets their save in last wins. In your example, Bob's edit sticks. Live edits and sorting out clashes can wait.
+Let the counter check every order. Nobody gets a peek in the wrong bag. Title and plain words'll do it. Last allowed save sticks. If Bob gets there last, whatever fool thing Bob wrote is what we got. Next round. House rules.
 
-Next round. Follow `AGENTS.md`.
+**The bot.** Got you. I'll write that in the book. Bob shows his pass every trip, and I check the list right then. Blue gets an invite, a new Blue member gets in, a departing one loses Blue's invite. If Alice leaves, she takes her ownership with her. The app sets up our shared gear once. Our own working parts just gotta know how to do the job they signed up for.
 
-### Word from the assistant along the way
+**The bot moves the chips off the paperwork.**
 
-I'll use those ownership and sharing rules for this round and put our back-and-forth in the assessment project's log.
+1. Blue can write. Bob's personal invite says he can read. I figure he can write through Blue, even if Alice takes his personal invite back. Or does she need a special “everybody except this dude” button?
+2. Can Alice invite anybody we know, or only her teammates? If she invites Bob personally and then he leaves their last crew together, is that invite still good?
+3. Whoever puts Bob on Blue just handed him every slip shared with Blue. Shall we stock the demo with ready-made folks and teams? Who can make a team or change its lineup?
+4. Alice sees each slip she owns or can read once. Some nosy cat guesses the number on a private slip, we give 'em the same “can't find it” we give for thin air. That's `404`. Bob can see it but tries to write on it? “Put the pen down.” That's `403`. We good?
+5. Can Alice see the guest list, change a name from reader to writer in one move, or cross it off? Stamp “reader” twice and it's still one invite. Bob sees his own deal. Does he need to be all up in everybody else's?
 
-### What the assistant came back with
-
-One owner. Private till that owner shares it. Only the owner can delete it or change who's got access. A person or a team can get viewer or editor rights. For the title and body, the last allowed save that lands in the database sticks. Now say Bob's got two ways into a note, or he switches teams. How do we play that?
-
-### What I'm taking for granted
-
-- Bob's JWT tells us it's Bob. Every time he asks, even for his list, we check what he can see *note by note*. Change his access and his same old pass picks up the new rules.
-- When Alice shares with Team Blue, a new member gets Blue's access on their next request. Somebody leaving loses whatever Blue gave them. If Alice leaves, her note stays hers.
-- When the Go app starts, it sets up shared tools like `*slog.Logger` and `*sql.DB` once and passes pointers to the parts that use them. For our own pieces that do work, we use interfaces, an agreement about what each piece can do.
-
-### What I need to know
-
-1. Blue can edit, and Bob's also got a personal invite to read. I'd let him edit. Pull his personal invite and he can still edit through Blue. Sound right, or does Alice need to single one person out for less access than their crew?
-2. Can Alice share directly with anybody the app knows, or just a teammate? If she gives Bob his own invite and he leaves the last team they share, does that invite still work?
-3. Whoever adds a member to Blue can get that person into every note already shared with Blue. For the demo I'd start with users, teams, and memberships already filled in. Are those lists set in stone? Should folks be able to make teams or change the lineup, and who gets to do that?
-4. Alice's list should show each note she owns or can read once. An outsider who signs in and guesses a private note's ID should get `404`, the same “can't find it” answer they'd get for a made-up ID. A viewer who can see the note and tries to edit gets `403`, “you can't do that.” Does that keep private business private?
-5. In Postman and OpenAPI, I'd give Alice three moves. See who's got an invite, set a person or team's role, and take the invite back. Set the same role twice and nothing extra happens. Bump a viewer to editor in one request. Should only Alice see the whole guest list, while Bob sees what *he* can do?
-
-## 2026-12-03 · Talking through the plan, round three
+## 2026-12-03 · Several crews, one Bob
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** You got it. Folks can run with more than one crew. One slip can go to several crews. Best invite you've still got wins. Alice ain't gotta invent a whole punishment button for Bob personally, tempting as the man makes it.
 
-Yo, your assumptions are good. Here's where I'm at.
+She can share straight to anybody we know. Bob keeps his own invite even if his whole crew gets cut off. Start with a ready-made lineup. Give each team at least one boss who can change who's on it. Yeah on the rest. Next round, playa. House rules.
 
-1. A team's deal on a note applies to that whole team. Alice doesn't need a special way to knock Bob down a level while his crew keeps more access. Folks can run with several teams, and one note can go out to several teams. Bob gets the strongest role any of his teams has on that note.
-2. Alice can share with anybody the app knows. If the team loses access, Bob keeps the invite she gave him personally. Let's start with the fixed roster you pitched. A team can have an owner, its admin, who changes who's on the team. Every team's gotta have at least one admin.
-3. Yeah, I'm with you.
-4. Yep.
+**The bot.** Picture this. Bob can read on his own. Blue lets him read. Red lets him write. My man shows up with three invites to the same cookout and wants three plates. He gets *one* slip on his list, and he can write on it. Soon as he leaves Red, he's down to readin'. Postman can walk that whole little tragedy.
 
-Next round, playa. Follow `AGENTS.md`.
+Being Blue's boss means you can change Blue's lineup. If Alice gave Blue readin' rights, the boss reads along with everybody else. Alice holds the eraser and the guest list. She can turn the whole team's access up, down, or off. Anybody with a better invite somewhere else keeps it.
 
-### Word from the assistant along the way
+**The bot counts on one hand.**
 
-Got the sharing rules. Now let's settle who can change a team's lineup, who can see the guest list, and how making, reading, editing, and deleting a note should work.
+1. We hand out the starting names, teams, and bosses. Bosses can add and drop regulars we already know. The lineup sticks overnight. Do the starting bosses stay put? If bosses can boot bosses, somebody better stop the last one from quittin' and takin' the keys.
+2. Can Alice invite any crew in town, or does she gotta belong? Whoever runs that crew can bring new folks around later.
+3. Alice sees the guest list. Bob sees “you can edit.” Is that enough business for Bob?
+4. `POST /notes` makes a slip. `PUT /notes/{id}` hands in a whole replacement. Gotta put something you can see in the title. Rest can be blank. Alice changes “bring ice” to “bring two bags.” Bob hands in yesterday's copy with a new line down the bottom. Boom, it's “bring ice” again. We livin' with that, or we want a little patch job called `PATCH` that leaves the bits he didn't send alone?
+5. Alice hits `DELETE /notes/{id}`. Slip goes, invites go, she gets `204` for “handled.” Anybody asking after it gets `404`, Alice included. Gone-gone?
 
-### What the assistant came back with
-
-We've settled that one person owns the note, the strongest team role wins, and Bob's personal invite survives his team losing access. Here's how I'd play that out.
-
-### What I'm taking for granted
-
-- Bob can read on his own, Blue can read, and Red can edit. While he's in Red, Bob can edit. He leaves Red, and on his next request he can still read. The note only shows up once in his list the whole time. Let's have Postman run that story.
-- Running Blue lets you manage its members. If Alice only lets Blue read her note, Blue's admin can only read it too, unless they've got another invite that lets them edit. Deleting the note or changing its guest list is Alice's call.
-- Alice can change Blue's deal or take it back for the whole team. A member can still get more access through a separate invite.
-
-### What I need to know
-
-1. When you say “fixed roster,” do we start with ready-made users, teams, and admins, then let admins add and remove ordinary users who already exist? Do those changes stick after a restart? Easiest is keeping the starting admins in place. If they can promote, demote, or remove each other, we'd need to block any move that leaves a team with nobody in charge.
-2. Alice can invite any known person. Can she also share with any team we set up, or just teams she's on? Once she shares, that team's admins can let new members into her note without asking her again.
-3. Should only Alice get to see and change the full guest list? Bob would see his own role, like `editor`, when he opens the note. Is that enough, or can he see who else got in?
-4. I'd use `POST /notes` to make a note and `PUT /notes/{id}` to replace its title and body together. The title needs something you can see. The body can be empty so you can jot down a title and bounce. Say Bob leaves a note open, Alice changes the title, then Bob saves his copy with a new body. His save puts the old title back too. Cool with that, or do we use `PATCH` so the parts Bob leaves out stay put?
-5. When the owner sends `DELETE /notes/{id}`, should the note and all its invites go away together for good? I'd send back `204` for “done, nothing to send back.” After that everyone, even the old owner, gets `404` if they try to read it. That the deal for version one?
-
-## 2026-12-03 · We ready to put the plan on paper?
+## 2026-12-03 · Who got ice after Alice left?
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** Starting bosses stay bosses. They can't crown nobody, snatch another boss's crown, or put one out on the curb. Alice gotta be on a team to invite it. Everybody gets just enough power to handle their own business. Run with that whole-slip save. Gone means *gone*-gone. You reckon we ready to write this thing? Check the house book.
 
-Aight, I'm good with all those assumptions.
+**The bot.** Read the receipts. One loose end. Alice gives Blue the slip while she's in Blue. Then she leaves Blue. Next Friday they open the cooler. Is the ice list still there?
 
-1. Keep the starting admins locked in for this project. Admins can't promote, demote, or boot other admins.
-2. Alice has to be on a team before she can give that team access.
-3. Yep. Give everybody just enough power to do their part, everywhere.
-4. Run with the `POST` and `PUT` idea.
-5. When something gets deleted, it's gone for good. That's across the board.
+My vote? Yeah. Blue keeps the invite. Alice still owns the slip, can see what she gave 'em, turn it down, or take it clean away. If she wants to turn it *up*, or invite 'em back after cutting 'em off, she gotta rejoin. Means even a kid who joins Blue next week can read it. You cool with that?
 
-Feels like we're ready to write the PRD. Anything else you gotta ask before we build? Follow `AGENTS.md`.
+Three more things for the book. First time we open the store, we stock the lineup once. If the boss kicks Bob out on Monday, unplugging the register Tuesday ain't a resurrection ceremony. Bob's personal invites still stand. Second, that little ID desk is for the local demo. Postman gets signed passes for the people on our test list. Every trip, the service checks the pass and today's permissions. Put that in the menu for the grader.
 
-### Word from the assistant along the way
+Third, give the grader the Bob special. Let him write through Blue. Take him off Blue. Same pass, same Bob, same pen, next edit gets `403`. His personal read invite still works. Alice pulls that too. Slip disappears from his list. Bob comes back with the slip number he memorized. `404`. This man coulda bought the ice by now.
 
-I'll go over the plan discussions in the assessment project and see if there's a decision left that would actually change what the app does.
+Say the word and I'll put the moves, the rights, and how we prove 'em in `PRD.md`.
 
-### What the assistant came back with
-
-Yeah, we're ready to write. One last thing, though. **Alice shares her note with Blue, then leaves Blue herself. Does the team keep its invite?**
-
-I'd say yeah. Alice still owns it. She can check Blue's access, turn it down, or cut it off anytime. To turn it up, or invite Blue back after cutting it off, she's gotta rejoin. That way the crew doesn't wake up missing a note just because Alice moved on. It also means Blue's people, including folks who join after she's gone, can still get in on that invite.
-
-Three things I'd put in the plan, too.
-
-- Set up the starting roster once. If a team admin boots Bob, restarting the app shouldn't sneak him back in. Anything Alice shared with him personally still counts.
-- Keep the test pass desk local to this assessment. Postman can ask for a signed pass for one of the test people we wrote down. The HTTPS API checks the pass and the person's current rights every time. Explain the local setup in OpenAPI so the grader knows how to get in.
-- Let the demo show the rule in action. Bob edits through his team. He loses that membership and drops back to his own read-only invite. He tries another edit with the *same pass* and gets `403`. Alice takes his last invite back, the note drops off his list, and asking for it by ID gets him `404`.
-
-If you're good with the Blue rule and those three points, just say yes. Then I'll write `PRD.md` in the top folder with the list of requests, a table of who can do what, and the stories we'll test to call this thing working.
-
-## 2026-12-03 · Writing down what we're building
+## 2026-12-03 · Put it in writing before Bob appeals
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** Bet. All of that. Write the whole deal up like we talked about.
 
-Aight, bet. I'm good with all of it. Go write the detailed PRD from everything we hashed out.
+**The bot.** At the assessment address. I checked the porch this time. I'll go round by round and make sure the menu, the guest rules, and the stories we promised the grader all line up.
 
-### Word from the assistant along the way
+**The receipt.** Wrote the PRD and saved it in Git. It's got the four note moves, the team lineup, who gets the pen, what survives a shutdown, how the sealed connection and signed passes work, and what Postman and OpenAPI owe the grader. Blue keeps its invite when Alice leaves. Pull Bob's rights and his old pass won't sweet-talk nobody. Restart the joint and the rules still stick. Where we hadn't picked the exact address or the little names on a form, I penciled in suggestions. [The written deal](PRD.md)
 
-I'll write it in `~/projects/bluestaq_assessment` and check the request list, the rules for who gets to do what, and the test stories against what we settled each round.
+Meanwhile the actual machine, asked for comment, said “I'm up.”
 
-### What the assistant came back with
-
-The Team Notes plan is written and saved in Git. It covers the four note moves, team membership, who gets which powers, how stuff stays saved, secure HTTPS connections, signed JWT passes, and what we're handing over for Postman and OpenAPI. [Team Notes PRD](PRD.md)
-
-The test stories cover what happens when Alice leaves Blue, Bob losing access while he's still holding the same pass, and what survives a restart. Where we hadn't picked the exact web address for a request or the names on the JSON fields, I marked my picks as proposals. At this point the running app still just answers the health check.
-
-## 2026-12-03 · The API rulebook and a plan Sol can pick back up
+## 2026-12-03 · Leave directions for the homie on the next shift
 
 Model `gpt-6.2-astra` · Reasoning effort `high`
 
-### What I asked
+**Me.** Mane, make that OpenAPI menu official. Then write a proper walk-through for Sol, our next robot, with its thinking knob turned to Extra High. Give it places to stop, say what it did, and tell tomorrow's Sol where to pick back up. You ever walked into the kitchen with purpose and stood there holdin' a spoon, wonderin' who sent you? That's what we tryna prevent. House rules.
 
-Mane, here's the next move. Write the deal for how folks talk to this API in an OpenAPI file. Then build up a detailed, step-by-step guide for GPT-6.2 Sol running at Extra High. Give every checkpoint its own spot where Sol can write down how far it got. If it has to stop and come back fresh, it should know right where to pick up without getting lost in the sauce. Follow `AGENTS.md`.
+**The bot.** Checked the deal and the house book. I'll give each stop a way to prove the work's done. Menu checker took the file. Postman swallowed all twelve orders without burpin'. Now I'm matching the guide to those same twelve names and leaving room to say what's half-cooked.
 
-### Word from the assistant along the way
+**The receipt.** Twelve moves on the menu, twelve requests made it through Postman's door. Wrote down the demo lineup, what's on the slip when you ask for a pass, and where the local file lives that tells your machine to trust our seal. Builder and grader can order off the same menu. [OpenAPI menu](openapi.yaml) · [Sol's walk-through](project_plan/implementation-guide.md)
 
-I'll check the PRD and the house rules, write the OpenAPI file, then lay out checkpoints with a way to prove each one's done. A fresh Sol session ought to be able to take it from there.
+Seven stops in the guide. All seven still ahead of us. At each one Sol writes what got done, where it got saved or which edits are still loose, what passed, and the very next move. Fresh shift starts at **Checkpoint 1: Local HTTPS**. Coming back mid-shift? Find the first stop marked active and pick up the spoon.
 
-The OpenAPI checker gave the file a pass. Postman's converter loaded all 12 things the API's supposed to do. I'll use the name OpenAPI gives each one to tie it to the guide. Then I'll check that every stopping point tells Sol how to prove it works and where to leave word on unfinished business.
+The starter passed its Go checks and `go vet`. The full note business still gotta earn its stripes by passing those stories as Sol builds it. Bob folded the twelve-item menu into his pocket and asked the machine if his order was ready.
 
-### What the assistant came back with
-
-Wrote the rulebook and the walkthrough for GPT-6.2 Sol on Extra High. [OpenAPI contract](openapi.yaml) · [Implementation guide](project_plan/implementation-guide.md)
-
-All 12 moves from the PRD are in there. The OpenAPI file passed its check, and Postman imported all 12 requests. We also pinned down who's on the demo roster, what comes back when you ask for a pass, and where to find the local certificate authority file that lets you trust the connection. That keeps the builder and the grader working off the same details.
-
-The guide's got seven checkpoints, all still waiting. Each has room to say what got done, which Git save holds it or what edits are still loose, what checks ran and how they went, and what's next. Start at **Checkpoint 1: Local HTTPS**, or, if somebody's already started, pick up the first checkpoint marked active.
-
-The little health-check app passed its Go tests and `go vet`. The version-one stories are the checks the full API still has to pass as it gets built.
+“I'm up,” said the machine.
