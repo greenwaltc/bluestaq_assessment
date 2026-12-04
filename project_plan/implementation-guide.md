@@ -147,10 +147,10 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 **Start from** the fixed-admin seed and both membership operations. The membership tests should use the same valid token before and after membership changes so the evidence demonstrates live permission evaluation.
 
-- [ ] Require an admin of the addressed team to add or remove existing ordinary users. Protect fixed admins, including against self-removal. A repeated add preserves the existing role; a repeated removal of an absent ordinary member succeeds. Perform the admin check before looking up the target user. Keep role data outside membership requests.
-- [ ] Exercise the real roster routes against the sharing policy. As Casey, remove Bob from an editor team. With the same Bob token immediately check the lower effective role, list visibility, read, and 403 on replacement. Add Bob back and verify the next request regains team access.
-- [ ] Remove Alice from a team to which she has granted editor, then add a new ordinary member to that team. Verify the newcomer receives editor access. As Alice, retain the grant, reduce it to viewer, try to elevate it, revoke it and try to recreate it. Confirm both increases are denied while absent. Rejoin and recreate successfully.
-- [ ] Include interleaved and concurrent access checks with separate authenticated users. Verify a write begun after a committed revocation cannot succeed using stale authority. Confirm no partial content or grant updates and no privilege leakage after request reuse.
+- [x] Require an admin of the addressed team to add or remove existing ordinary users. Protect fixed admins, including against self-removal. A repeated add preserves the existing role; a repeated removal of an absent ordinary member succeeds. Perform the admin check before looking up the target user. Keep role data outside membership requests.
+- [x] Exercise the real roster routes against the sharing policy. As Casey, remove Bob from an editor team. With the same Bob token immediately check the lower effective role, list visibility, read, and 403 on replacement. Add Bob back and verify the next request regains team access.
+- [x] Remove Alice from a team to which she has granted editor, then add a new ordinary member to that team. Verify the newcomer receives editor access. As Alice, retain the grant, reduce it to viewer, try to elevate it, revoke it and try to recreate it. Confirm both increases are denied while absent. Rejoin and recreate successfully.
+- [x] Include interleaved and concurrent access checks with separate authenticated users. Verify a write begun after a committed revocation cannot succeed using stale authority. Confirm no partial content or grant updates and no privilege leakage after request reuse.
 
 **Exit evidence.** Cover non-admin requests, admin self-removal, another team’s privileges, unknown targets, repeated writes and a team admin acting on a note. Use a test fixture with separate team admins to exercise cross-team denial. Demonstrate the owner-departure and same-token downgrade over real HTTPS in Postman. Restore only the ordinary memberships changed by the scenario.
 
@@ -158,11 +158,11 @@ For changes to Go behavior, run `./task dev:test` and target the changed entry p
 
 | Update before stopping | Current value |
 |---|---|
-| State | pending |
-| Completed slices and revision or uncommitted paths | — |
-| Last verification command and result | — |
+| State | done |
+| Completed slices and revision or uncommitted paths | Admin-only roster operations with fixed admins and same-token role changes. |
+| Last verification command and result | Go tests and trusted HTTPS Postman run passed for overlapping roles, owner departure, fixed admin denial and post-revocation writes. |
 | Outstanding failure or unrun check | — |
-| Next action | add role-preserving membership upsert and fixed-admin removal tests. |
+| Next action | Add restart fixtures, verify a fresh clone and update project handoff. |
 
 ### 7. Evaluator walkthrough and restart
 

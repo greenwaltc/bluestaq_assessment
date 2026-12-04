@@ -88,5 +88,7 @@ func apiRoutes(db *sql.DB, logger *slog.Logger, issue, verify func(string) (stri
 	mux.HandleFunc("GET /notes/{id}/grants", api.handle(listGrants, true))
 	mux.HandleFunc("PUT /notes/{id}/grants/{type}/{recipientId}", api.handle(setGrant, true))
 	mux.HandleFunc("DELETE /notes/{id}/grants/{type}/{recipientId}", api.handle(revokeGrant, true))
+	mux.HandleFunc("PUT /teams/{teamId}/members/{userId}", api.handle(addMember, true))
+	mux.HandleFunc("DELETE /teams/{teamId}/members/{userId}", api.handle(removeMember, true))
 	return mux
 }
