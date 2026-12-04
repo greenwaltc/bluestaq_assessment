@@ -1,9 +1,16 @@
-# Development standards
+# Team Notes development standards
 
-These standards adapt Discoveri's implementation, testing, structured logging and composed-workflow guidance to this Go service.
+Use the table to find the standard for the boundary you are changing. Consult the project plan when a change depends on intended behavior and the handoff when it depends on implementation status.
 
-- Prefer Go's standard library for runtime behavior. Name functions and settings for their responsibility. Resolve host-specific settings at the entry point and document defaults alongside the run command.
-- Use Ginkgo and Gomega with Go's test runner. Exercise logic directly, check HTTP behavior across a real listener, and keep regression examples for contracts and fixed defects. Keep tests independent of a developer's running service.
-- Emit structured JSON service events to stdout. Include severity, event name and a readable message. Record startup after binding succeeds and failures at the boundary that handles them. Keep note content, credentials and request bodies out of logs.
-- Put workflows with the most composed tasks first in the Taskfile. Express ordered steps in the task's command list. Pin developer tools with Mise. Verify startup changes from an empty checkout tool cache and check shutdown when a task owns a process.
-- Maintain Postman requests in execution order. Give each request an action-oriented name, a working default address and assertions a developer can interpret in the runner.
+| If you are changing | Read |
+|---|---|
+| Package boundaries, HTTP contracts, or data ownership | [Architecture and decomposition](engineering/architecture.md) |
+| Code structure, dependency injection, names, or settings | [Code design and application configuration](engineering/design-and-configuration.md) |
+| Go code, comments, dependencies, or review workflow | [Implementation and code review](engineering/implementation.md) |
+| Taskfile, bootstrap scripts, lockfiles, or local resources | [Local development workflows](platform/local-development.md) |
+| Ginkgo/Gomega specs, fixtures, or Postman collection runs | [Testing](quality/testing.md) |
+| Log events, severity, fields, or privacy | [Structured logging](quality/logging.md) |
+
+When a change revises agreed behavior, update the plans, contract examples, tests or standards that would otherwise describe the old behavior. Keep tool versions with the manifests and experimental measurements with the evidence. [Project map](../project_plan/README.md) · [Current handoff](../project_context/STATUS.md) · [Decision records](../project_context/decisions/README.md)
+
+The baseline adapts the engineering, local workflow, testing and logging guides in Discoveri at revision `55aa05986c206b3f666c41fbbc3d94a75e966166`. The Team Notes guides are the working source for this repository.

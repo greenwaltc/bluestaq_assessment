@@ -1,5 +1,11 @@
 # Decision records
 
-[0001 · Bootstrap a Go service through Mise and Task](0001-local-development.md)
+Use this index when a change relies on or revises a durable decision. Open the record that owns that decision. An accepted decision can precede implementation.
 
-For the next durable decision, add a numbered file with its status, date, context, choice, consequences and links to its implementation. Update this index. Link both records when a decision supersedes another.
+| Decision | Title |
+|---|---|
+| 0001 | [Bootstrap a Go service through Mise and Task](0001-local-development.md) |
+| 0002 | [Resolve application settings at the command entry point](0002-entry-point-configuration.md) |
+| 0003 | [Use structured service events in both development modes](0003-structured-logging.md) |
+
+Use the next numbered [template](template.md) for durable interface, ownership, storage, access or operating decisions. Mark a record Proposed, Accepted or Superseded. Link replacements in both directions and update affected plans, tests and interfaces. Keep routine tuning in code and Git history.

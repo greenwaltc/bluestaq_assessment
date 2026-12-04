@@ -24,4 +24,4 @@ From the checkout, run `./task tools:install` to install the project's locked to
 
 Use macOS or Linux on x86-64 or ARM64, including Linux under WSL. The launcher uses Bash, standard shell utilities, tar, curl or wget, and shasum or sha256sum. First-time tool installation and Go module downloads need network access.
 
-[Contributor guide](AGENTS.md) · [Current handoff](project_context/STATUS.md)
+[Contributor guide](AGENTS.md) · [Local workflows](project_plan/local-development.md) · [Current handoff](project_context/STATUS.md)

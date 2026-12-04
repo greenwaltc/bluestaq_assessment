@@ -56,3 +56,45 @@ I verified the command from a fresh clone on Apple Silicon macOS with empty cach
 To repeat the checks, run `./task dev:test` or import the [Postman collection](postman/team-notes.postman_collection.json) and select **Run collection** while the service is running.
 
 Each development step was committed separately. The [AI development record](AI_ASSISTED_DEV_RECORD.md) includes your prompt, my responses, the model, and the reasoning level.
+
+## 2026-12-03 · Documentation migration correction
+
+Model `gpt-6.2-sol` · Reasoning effort `xhigh`
+
+### User prompt
+
+Silly goose. I didn't want you to just make the doc directories found in `~/projects/discoveri` in this project. I wanted to you bring over document content, where appropriate for this project, and modify the documents to fit the needs of this project and stack.
+
+You've been drinking too much silly goose juice. Repent.
+
+### Assistant progress updates
+
+I reduced the Discoveri guidance to a short summary. I’ll bring over the relevant source sections and adapt them to Go, Mise, Task, Ginkgo, and Postman.
+
+The standards now include Discoveri’s guidance on ownership, configuration, review, testing, logging, and Task composition. I’ve adapted the examples to this repo, including the Go entry point, `NOTES_ADDR`, and the Postman smoke check. I’ll check the links and documented commands against the current scaffold.
+
+### Assistant response
+
+Turn interrupted before a final response.
+
+## 2026-12-03 · Continue in the assessment checkout
+
+Model `gpt-6.2-sol` · Reasoning effort `xhigh`
+
+### User prompt
+
+Silly goose. Looks like you were making the changes in the wrong project directory again. I removed the other directory from the Codex project so there should be no more confusion. Continue your documentation migration work.
+
+### Assistant progress updates
+
+I’ll confirm the active checkout and check which documentation edits are already there before continuing.
+
+I found the assessment checkout at `~/projects/bluestaq_assessment`. It has the scaffold and the GitHub remote. The draft is in a separate workspace, so I’ll carry it over and verify the finished migration in the assessment checkout.
+
+### Assistant response
+
+I migrated the Discoveri documentation into `~/projects/bluestaq_assessment` and committed it there.
+
+The migration includes the agent settings and review workflow, Go engineering and logging standards, Mise/Task and Postman guides, a living handoff, and ADRs for startup, configuration, and logging. [Agent instructions](AGENTS.md) · [Standards](standards/README.md) · [Decision records](project_context/decisions/README.md)
+
+All four Ginkgo/Gomega specs, `go vet`, and all three Postman assertions passed. I also verified the listen-address override, invalid-address failure, and Ctrl+C shutdown. [Verification history](project_context/EVIDENCE.md)

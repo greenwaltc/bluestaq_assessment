@@ -1,0 +1,26 @@
+# Local development
+
+## Toolchain and prerequisites
+
+Use the root launcher on a supported shell host. It downloads a pinned Mise binary if needed. Mise selects the Task tool from the lockfile, and the Taskfile installs or uses the pinned Go version. The launcher stores its tool state and downloads in `.mise/`. See the quick start for host prerequisites and the bootstrap workflow standard for updating pins. [Quick start](../README.md#developer-tools) · [Toolchain updates](../standards/platform/local-development.md#update-the-toolchain)
+
+## Local development workflows
+
+| Workflow | Entry point | Result |
+|---|---|---|
+| First launch | `./task dev:cold-start` | Runs `tools:install` first, then delegates to `dev:run`. |
+| Repeat launch | `./task dev:run` | Runs `go run ./cmd/notes` through Mise and keeps the service in the foreground. |
+| Automated checks | `./task dev:test` | Runs the Go suite with fresh test execution through the pinned toolchain. |
+| Inspect the running service | Postman **Run collection** | Sends the health request and checks its status, media type and body. |
+| Stop the local service | Ctrl+C in its terminal | Stops the foreground task and releases its listener. Tool downloads remain cached. |
+
+Wait for `service.listening` before sending requests. For a startup failure, read the `service.listen.failed` event and check the address syntax and port availability. [Taskfile](../Taskfile.yml) · [Logging](../standards/quality/logging.md) · [Postman collection](../postman/team-notes.postman_collection.json)
+
+## Local configuration inventory
+
+| Needed for | Setting and source | Where it is read | Default and when to change it |
+|---|---|---|---|
+| Local HTTP listener | `NOTES_ADDR`. Choose an available local host and port. | Shell environment inherited by `cmd/notes`. | `127.0.0.1:8080` when unset or empty. Set the override before starting the task and restart to apply a change. |
+| Postman requests | `baseUrl`. Use the URL that matches the local listener. | Collection variable in Postman. | `http://127.0.0.1:8080`. Update the value before the next run when using a different listener. |
+
+These settings carry addresses. When adding a credential, record how to obtain its development value and which component consumes it. Keep the actual value outside version control. [Configuration standard](../standards/engineering/design-and-configuration.md#load-validate-and-operate-configuration)
